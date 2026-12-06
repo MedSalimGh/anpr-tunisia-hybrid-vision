@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.85cm,top=2.0cm,bottom=2.0cm]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\TeXXeTstate=1
+\setmainfont{Segoe UI}
+\setmonofont[Scale=0.88]{Consolas}
+\newfontfamily\arabicfont[Script=Arabic]{Tahoma}
+\newcommand{\ar}[1]{{\beginR\arabicfont #1\endR}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+
+\definecolor{primary}{HTML}{0F4C81}
+\definecolor{accent}{HTML}{00838F}
+\definecolor{warn}{HTML}{B45309}
+\definecolor{lightbg}{HTML}{F4F7FA}
+\definecolor{bordercol}{HTML}{CBD5E1}
+
+\titleformat{\section}{\Large\bfseries\color{primary}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=2pt, topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{gray}ANPR Tunisien — Architecture 1 (Roboflow Workflows)}
+\rhead{\small\color{gray}I3 Data Engineering | FSS Sfax}
+\cfoot{\small\thepage}
+
+\newcommand{\callout}[3]{%
+  \vspace{4pt}\noindent\fcolorbox{#1}{lightbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{#1}#2}\par\vspace{2pt}#3%
+    }%
+  }\vspace{4pt}%
+}
+
+\begin{document}
+
+% En-tête académique direct et structuré
+\noindent\fcolorbox{primary}{lightbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \begin{center}
+      {\small\textbf{\color{accent}UNIVERSITÉ DE SFAX — FACULTÉ DES SCIENCES DE SFAX (FSS) | I3 DATA ENGINEERING}}\\[4pt]
+      {\LARGE\bfseries\color{primary}Rapport Technique — Architecture 1 :\\Prototype ANPR Tunisien sous Roboflow Workflows}\\[6pt]
+      \begin{tabular}{@{}ll@{}}
+        \textbf{Réalisé par :} & Med Salim Gharsellaoui \& Nour Abed \quad (\textbf{Filière :} I3 Data Engineering) \\
+        \textbf{Encadrante :} & Mme Sahar Dammak \\
+        \textbf{Plateforme :} & Roboflow Workflows (\texttt{v1.0}, 13 blocs \texttt{roboflow\_core/} + 1 bloc Python)
+      \end{tabular}
+    \end{center}
+  }%
+}
+\vspace{8pt}
+
+\callout{primary}{Objectif et positionnement du document}{
+Ce rapport présente l'\textbf{Architecture 1}, une solution de Reconnaissance Automatique des Plaques d'Immatriculation Tunisiennes (ANPR) orchestrée sur \textbf{Roboflow Workflows}. Il détaille chaque modèle de Vision par Ordinateur retenu, \textbf{la justification technique de son choix}, la gestion des systèmes de coordonnées, notre contribution propre sur la validation bilingue arabe/latin (\texttt{Validate\_Plate}) ainsi que les constats expérimentaux relevés sur le terrain.
+}
+
+\section{Problématique et Périmètre Technique}
+Une plaque tunisienne standard combine deux écritures et deux sens de lecture : des blocs numériques occidentaux/orientaux et un marqueur central en arabe (\ar{تونس}, \ar{ن ت}) ou administratif latin (\texttt{RS}, \texttt{TN}, \texttt{TUNISIE}). L'Architecture 1 découple le problème en trois sous-tâches indépendantes afin d'éviter qu'une erreur de lecture soit masquée par une erreur de localisation :
+\begin{enumerate}
+  \item \textbf{Détection de véhicules :} localiser les voitures, camions, bus et motos dans une scène dense.
+  \item \textbf{Détection de plaques par véhicule :} rechercher la plaque uniquement dans chaque région véhicule.
+  \item \textbf{Reconnaissance OCR et validation syntaxique :} lire le texte arabe/latin et vérifier sa conformité grammaticale sans inventer de caractères absents.
+\end{enumerate}
+
+\textbf{Périmètre d'exécution :} le workflow est \emph{sans état (stateless)}. Chaque image ou trame vidéo est traitée isolément, sans suivi temporel multi-trames ni fusion de votes entre trames successives.
+
+\section{Architecture Globale du Workflow (13 Blocs)}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={rectangle, rounded corners=3pt, draw=primary, fill=lightbg, font=\scriptsize\sffamily, align=center, minimum height=7mm, inner sep=4pt},
+  ocrbox/.style={rectangle, rounded corners=3pt, draw=accent, fill=white, font=\scriptsize\sffamily, align=center, minimum height=7mm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}, thick, color=primary}
+]
+\node[box] (in) {Image (\texttt{WorkflowImage})};
+\node[box, right=of in] (vd) {1--2. Véhicules\\\texttt{coco/50} ($\ge 0{,}40$)};
+\node[box, right=of vd] (vc) {3--4. Marge $+10\%$\\+\,\texttt{dynamic\_crop}};
+\node[box, right=of vc] (pd) {5--7. Plaques\\\texttt{lpr-rxg4e/4} ($\ge 0{,}45$)};
+
+\node[ocrbox, below=7mm of pd] (ocr) {8. \texttt{google\_vision\_ocr@v1}\\Indices \texttt{["ar", "en"]}};
+\node[ocrbox, left=of ocr] (ro) {9. \texttt{stitch\_ocr@v2}\\Tol. $40$\,px, G$\to$D};
+\node[ocrbox, left=of ro, draw=warn] (val) {10. \texttt{Validate\_Plate}\\Python NFKC + RegEx};
+\node[box, left=of val] (out) {11--13. \texttt{detections\_stitch}\\+ Overlays \& 13 \texttt{JsonField}};
+
+\draw[arr] (in) -- (vd);
+\draw[arr] (vd) -- (vc);
+\draw[arr] (vc) -- (pd);
+\draw[arr] (pd) -- (ocr);
+\draw[arr] (ocr) -- (ro);
+\draw[arr] (ro) -- (val);
+\draw[arr] (val) -- (out);
+\end{tikzpicture}
+\end{center}
+
+\section{Choix des Modèles et Techniques : Justification Détaillée}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Composant / Bloc} & \textbf{Modèle ou Technique} & \textbf{Pourquoi ce choix spécifique dans l'Architecture 1 ?} \\
+\midrule
+\textbf{1--2. Détection véhicules} & \texttt{coco/50} (YOLO entraîné sur MS COCO) + filtre 4 classes &
+\textbf{Pourquoi ce modèle :} modèle public éprouvé et directement hébergé sur Roboflow. Le filtrage strict sur \texttt{car}, \texttt{truck}, \texttt{bus}, \texttt{motorcycle} ($\ge 0{,}40$) élimine les piétons et panneaux avant l'étape plaque. \\
+\addlinespace[3pt]
+\textbf{3--4. Cascade \& Padding} & \texttt{detection\_offset@v1} ($+10\%$) + \texttt{dynamic\_crop@v1} &
+\textbf{Pourquoi cette technique :} chercher une petite plaque directement sur une image $1280\times 720$ augmente les faux positifs sur le décor. Recadrer chaque véhicule augmente la taille relative de la plaque ; la marge de $+10\%$ évite de couper les plaques proches du bord du pare-chocs. \\
+\addlinespace[3pt]
+\textbf{5--7. Détection plaques} & \texttt{license-plate-recognition-\allowbreak rxg4e/4} ($\ge 0{,}45$) &
+\textbf{Pourquoi ce modèle :} détecteur spécialisé prêt à l'emploi sur Roboflow Universe pour la localisation des plaques (\texttt{License\_Plate}, \texttt{license\_plate}, \texttt{plate}). Le seuil à $0{,}45$ réduit les faux positifs sur les grilles de radiateur ou autocollants. \\
+\addlinespace[3pt]
+\textbf{8. Moteur OCR} & \texttt{google\_vision\_ocr@v1} (\texttt{text\_detection}, \texttt{["ar", "en"]}) &
+\textbf{Pourquoi ce modèle :} les modèles OCR génériques open-source peinent sans entraînement spécifique sur les plaques mixtes arabe/latin à faible contraste. Google Cloud Vision OCR offre nativement un modèle industriel robuste sur le script arabe (\ar{تونس}) et latin combinés. \\
+\addlinespace[3pt]
+\textbf{9. Assemblage OCR} & \texttt{stitch\_ocr\_detections@v2} (\texttt{tolerance}, $40$\,px, \texttt{L->R}) &
+\textbf{Pourquoi cette technique :} les plaques tunisiennes horizontales comportent trois blocs distincts (gauche, centre arabe, droite) lus physiquement de gauche à droite. La tolérance verticale de $40$\,px regroupe les jetons légèrement inclinés sur une même ligne logique avant validation. \\
+\addlinespace[3pt]
+\textbf{11. Reprojection} & \texttt{detections\_stitch@v1} (\texttt{overlap: "none"}) &
+\textbf{Pourquoi cette technique :} les coordonnées retournées par l'étape 5 sont locales à la découpe véhicule ; \texttt{detections\_stitch} réapplique l'offset $(x_{\text{origine}}, y_{\text{origine}})$ pour dessiner sur l'image complète. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Conservation Géométrique Entre Espaces de Coordonnées}
+Le bloc \texttt{dynamic\_crop@v1} préserve l'origine $(x_{\text{origine}}, y_{\text{origine}})$ de chaque découpe véhicule. La branche visualisation reprojette exactement chaque boîte de plaque dans le repère global par translation :
+\[
+x_{\text{image}} = x_{\text{crop}} + x_{\text{origine}}, \qquad y_{\text{image}} = y_{\text{crop}} + y_{\text{origine}}.
+\]
+En parallèle, \texttt{vehicle\_overlay} (cyan \texttt{\#26C6DA}, $2$\,px) trace les boîtes véhicules \emph{non élargies} tandis que \texttt{plate\_overlay} (ambre \texttt{\#FFB300}, $2$\,px, \texttt{copy\_image: false}) superpose les plaques reprojetées sans écraser les véhicules.
+
+\section{Notre Contribution : Validation \texttt{Validate\_Plate}}
+Dans un workflow Roboflow standard, la sortie OCR reste brute et sensible aux caractères invisibles bidirectionnels (Bidi), aux variantes Unicode arabes et aux confusions classiques de chiffres/lettres. Nous avons conçu et intégré un \textbf{bloc Python déterministe en 6 étapes} (\texttt{Validate\_Plate}) directement sur \texttt{ordered\_ocr} :
+\begin{enumerate}
+  \item \textbf{Garde d'entrée :} retourne \texttt{read\_status="unreadable"} si l'entrée n'est pas une chaîne valide.
+  \item \textbf{Normalisation Unicode \texttt{NFKC} et nettoyage Bidi :} supprime explicitement les marques invisibles (\texttt{U+200E}, \texttt{U+200F}, \texttt{U+202A..202E}, \texttt{U+2066..2069}, \texttt{U+061C}) et les signes diacritiques arabes.
+  \item \textbf{Conversion des chiffres orientaux :} transpose les chiffres arabo-indiens (\ar{٠١٢٣٤٥٦٧٨٩}) et persans (\ar{۰۱۲۳۴۵۶۷۸۹}) vers ASCII \texttt{0--9}.
+  \item \textbf{Normalisation typographique :} conversion majuscule et réduction des espaces multiples.
+  \item \textbf{Substitutions ciblées strictement numériques :} uniquement à l'intérieur des groupes de chiffres (jamais sur le marqueur), corrige \texttt{O} $\to$ \texttt{0}, \texttt{I} $\to$ \texttt{1}, \texttt{B} $\to$ \texttt{8} et \texttt{S} $\to$ \texttt{5} (\texttt{correction\_applied} = \texttt{True}).
+  \item \textbf{Validation stricte par expressions régulières (3 formats configurés) :}
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Format tunisien} & \textbf{Structure RegEx stricte} & \textbf{Exemple normalisé} \\
+\midrule
+\textbf{Série Normale} & 1--3 chiffres + (\ar{تونس} $|$ \texttt{TUNISIE} $|$ \texttt{TN}) + 1--4 chiffres & \ar{١٢ تونس ٣٤٥٦} $\to$ \texttt{12} \ar{تونس} \texttt{3456} \\
+\textbf{Régime Suspensif} & \texttt{RS} suivi de 5--6 chiffres & \texttt{RS I2345} $\to$ \texttt{RS 12345} \\
+\textbf{Étatique} & 2 chiffres + (\texttt{-} ou \texttt{/}) + 4--5 chiffres & \texttt{12 / 3456} $\to$ \texttt{12/3456} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\callout{accent}{Points forts du travail réalisé sur l'Architecture 1}{
+\begin{itemize}
+  \item \textbf{Séparation propre des diagnostics :} exposition de \textbf{13 champs \texttt{JsonField}} distincts (\texttt{raw\_ocr}, \texttt{ordered\_ocr}, \texttt{cleaned\_plate}, \texttt{is\_valid}, \texttt{correction\_applied}, \texttt{read\_status}) permettant de tracer exactement où survient chaque perte d'information.
+  \item \textbf{Intégrité scientifique du validateur :} aucun marqueur manquant n'est inventé et aucun groupe de chiffres n'est permuté artificiellement, garantissant zéro faux positif de validation.
+  \item \textbf{Rapport Web interactif synchronisé :} extraction de \textbf{41 trames clés} et génération d'un tableau de bord HTML (\texttt{anpr\_web\_report/}) corrélant chaque instant vidéo aux détections JSON.
+\end{itemize}
+}
+
+\section{Résultats Expérimentaux et Anomalies Identifiées}
+\begin{itemize}
+  \item \textbf{Exécution sur les 41 trames clés :} \textbf{207} détections de véhicules et \textbf{59} détections de plaques. Lectures arabes/mixtes notables obtenues via Google Vision OCR : \texttt{989} \ar{تونس} \texttt{231 .}, \texttt{2555} \ar{تونس} \texttt{143}, \texttt{2936} \ar{تونس} \texttt{80}, \texttt{CT 630HC}.
+  \item \textbf{Exécution vidéo continue (\texttt{0:00-1:00}) :} \textbf{1 800 / 1 800} trames traitées (100\,\% de couverture) en MP4 annoté $1280\times 720$.
+  \item \textbf{Limites mises en évidence par notre audit :}
+  \begin{enumerate}
+    \item \emph{Doublons inter-véhicules :} avec \texttt{overlap\_filtering\_strategy: "none"}, deux véhicules proches élargis de $+10\%$ génèrent \textbf{2 détections chevauchantes et 2 appels Google Vision payants} sur la même plaque (constaté sur la trame 1\,800).
+    \item \emph{Absence d'amélioration d'image :} les trames sombres, floues ou obliques sont envoyées brutes aux détecteurs.
+    \item \emph{Vulnérabilité aux scènes vides \& dépendance Cloud :} une erreur \texttt{StreamError} a été observée lorsque l'overlay dépend d'une détection vide ; de plus, l'OCR dépend du réseau et de crédits Cloud limités (\texttt{cycleCreditCap: 10}).
+  \end{enumerate}
+\end{itemize}
+
+\begin{thebibliography}{9}\small
+\bibitem{roboflow} Roboflow Inc., \emph{Roboflow Workflows Documentation \& Core Execution Blocks (\texttt{roboflow\_core/}, \texttt{detections\_stitch@v1}, \texttt{dynamic\_crop@v1})}, \url{https://inference.roboflow.com/workflows/overview/}, consulté en 2026.
+\bibitem{gvision} Google Cloud, \emph{Cloud Vision API — Optical Character Recognition (OCR) Documentation}, \url{https://cloud.google.com/vision/docs/ocr}, consulté en 2026.
+\bibitem{yolo11} G. Jocher et J. Qiu, \emph{Ultralytics YOLO Architecture}, Ultralytics Open-Source Software, 2024, \url{https://github.com/ultralytics/ultralytics}.
+\bibitem{unicode} The Unicode Consortium, \emph{UAX \#15: Unicode Normalization Forms (NFKC) \& UAX \#9: Unicode Bidirectional Algorithm}.
+\end{thebibliography}
+
+\end{document}

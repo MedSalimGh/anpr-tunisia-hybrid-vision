@@ -1,0 +1,21 @@
+# Python & Tests Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Environnements & Secrets
+.venv/
+venv/
+.env
+
+# Dossier d'archive local (éléments supprimables ou remplacés — ignorés sur GitHub)
+_archive_a_supprimer/
+
+# Vidéos volumineuses (> 50-100 Mo hors limite GitHub)
+*.mp4
+*.avi
+*.mov
+outputs/*.mp4
+data/videos/

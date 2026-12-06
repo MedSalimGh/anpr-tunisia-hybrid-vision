@@ -1,0 +1,580 @@
+{
+  "output_video": "C:\\Users\\wiki\\OneDrive\\Desktop\\Computer Vision Project\\arch2_outputs\\arch2_minute1_0m00_1m00.mp4",
+  "start_sec": 0.0,
+  "duration_sec": 60.0,
+  "frame_stride": 2,
+  "output_fps": 30.0,
+  "frames_processed": 1800,
+  "empty_vehicle_frames": 12,
+  "total_vehicles_detected": 7851,
+  "total_plates_detected": 1455,
+  "duplicates_suppressed_pre_ocr": 288,
+  "ocr_calls": 296,
+  "mfsr_calls": 51,
+  "unique_plate_tracks": 80,
+  "plate_tracks": [
+    {
+      "track_id": 1,
+      "best_text": "22998549",
+      "stability": 0.502,
+      "frames_seen": 6,
+      "best_sharpness": 921.77
+    },
+    {
+      "track_id": 2,
+      "best_text": "231 تونس 989",
+      "stability": 0.527,
+      "frames_seen": 13,
+      "best_sharpness": 7550.85
+    },
+    {
+      "track_id": 3,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 10,
+      "best_sharpness": 1906.49
+    },
+    {
+      "track_id": 4,
+      "best_text": "2755و",
+      "stability": 0.286,
+      "frames_seen": 27,
+      "best_sharpness": 6482.59
+    },
+    {
+      "track_id": 5,
+      "best_text": "1817 نن 1",
+      "stability": 0.571,
+      "frames_seen": 7,
+      "best_sharpness": 2270.46
+    },
+    {
+      "track_id": 6,
+      "best_text": "حتن",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 1532.53
+    },
+    {
+      "track_id": 7,
+      "best_text": "67 27 55",
+      "stability": 0.355,
+      "frames_seen": 7,
+      "best_sharpness": 11252.03
+    },
+    {
+      "track_id": 8,
+      "best_text": "SUBSCRIBED",
+      "stability": 0.663,
+      "frames_seen": 8,
+      "best_sharpness": 1272.4
+    },
+    {
+      "track_id": 9,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 1340.95
+    },
+    {
+      "track_id": 10,
+      "best_text": "4·63600",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 5250.97
+    },
+    {
+      "track_id": 11,
+      "best_text": "A63600",
+      "stability": 0.531,
+      "frames_seen": 4,
+      "best_sharpness": 4738.88
+    },
+    {
+      "track_id": 12,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 6,
+      "best_sharpness": 903.85
+    },
+    {
+      "track_id": 13,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 3002.71
+    },
+    {
+      "track_id": 14,
+      "best_text": "T50 50",
+      "stability": 0.323,
+      "frames_seen": 8,
+      "best_sharpness": 355.39
+    },
+    {
+      "track_id": 15,
+      "best_text": "١٥٢٩",
+      "stability": 0.504,
+      "frames_seen": 6,
+      "best_sharpness": 155.27
+    },
+    {
+      "track_id": 16,
+      "best_text": "137 ني 6184",
+      "stability": 0.328,
+      "frames_seen": 18,
+      "best_sharpness": 403.26
+    },
+    {
+      "track_id": 17,
+      "best_text": "63600",
+      "stability": 0.158,
+      "frames_seen": 56,
+      "best_sharpness": 2095.63
+    },
+    {
+      "track_id": 18,
+      "best_text": "231 ص 989",
+      "stability": 0.587,
+      "frames_seen": 12,
+      "best_sharpness": 61.34
+    },
+    {
+      "track_id": 19,
+      "best_text": "181 0ياين 38",
+      "stability": 0.236,
+      "frames_seen": 29,
+      "best_sharpness": 928.02
+    },
+    {
+      "track_id": 20,
+      "best_text": "24639 و 163",
+      "stability": 0.186,
+      "frames_seen": 57,
+      "best_sharpness": 791.27
+    },
+    {
+      "track_id": 21,
+      "best_text": "181 ايزنن 038",
+      "stability": 0.144,
+      "frames_seen": 50,
+      "best_sharpness": 2323.45
+    },
+    {
+      "track_id": 22,
+      "best_text": "o0ns",
+      "stability": 1.0,
+      "frames_seen": 23,
+      "best_sharpness": 10444.57
+    },
+    {
+      "track_id": 23,
+      "best_text": "JBRDTHERS",
+      "stability": 0.35,
+      "frames_seen": 6,
+      "best_sharpness": 373.17
+    },
+    {
+      "track_id": 24,
+      "best_text": "JBROTHERS",
+      "stability": 0.767,
+      "frames_seen": 11,
+      "best_sharpness": 984.29
+    },
+    {
+      "track_id": 25,
+      "best_text": "لدسهاة",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 232.0
+    },
+    {
+      "track_id": 26,
+      "best_text": "تكذ ج زة",
+      "stability": 1.0,
+      "frames_seen": 2,
+      "best_sharpness": 282.87
+    },
+    {
+      "track_id": 27,
+      "best_text": "GT630HC",
+      "stability": 0.439,
+      "frames_seen": 85,
+      "best_sharpness": 1945.02
+    },
+    {
+      "track_id": 28,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 15.19
+    },
+    {
+      "track_id": 29,
+      "best_text": "IL ا 1",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 2022.1
+    },
+    {
+      "track_id": 30,
+      "best_text": "الحي",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 7.89
+    },
+    {
+      "track_id": 31,
+      "best_text": "HH-NZ269",
+      "stability": 0.448,
+      "frames_seen": 36,
+      "best_sharpness": 2747.16
+    },
+    {
+      "track_id": 32,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 743.49
+    },
+    {
+      "track_id": 33,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 10,
+      "best_sharpness": 5221.8
+    },
+    {
+      "track_id": 34,
+      "best_text": "142 وص 9569",
+      "stability": 0.427,
+      "frames_seen": 62,
+      "best_sharpness": 1378.55
+    },
+    {
+      "track_id": 35,
+      "best_text": "HHNZ269",
+      "stability": 0.282,
+      "frames_seen": 80,
+      "best_sharpness": 7711.24
+    },
+    {
+      "track_id": 36,
+      "best_text": "15623 1234",
+      "stability": 0.4,
+      "frames_seen": 12,
+      "best_sharpness": 2990.81
+    },
+    {
+      "track_id": 37,
+      "best_text": "2467 و 163",
+      "stability": 0.153,
+      "frames_seen": 29,
+      "best_sharpness": 1659.05
+    },
+    {
+      "track_id": 38,
+      "best_text": "ell. spo ts",
+      "stability": 0.542,
+      "frames_seen": 4,
+      "best_sharpness": 6749.55
+    },
+    {
+      "track_id": 39,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 0.86
+    },
+    {
+      "track_id": 40,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 2,
+      "best_sharpness": 2953.81
+    },
+    {
+      "track_id": 41,
+      "best_text": "106 ن 250",
+      "stability": 0.306,
+      "frames_seen": 28,
+      "best_sharpness": 4222.58
+    },
+    {
+      "track_id": 42,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 6078.91
+    },
+    {
+      "track_id": 43,
+      "best_text": "106250",
+      "stability": 0.275,
+      "frames_seen": 12,
+      "best_sharpness": 1282.85
+    },
+    {
+      "track_id": 44,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 233.92
+    },
+    {
+      "track_id": 45,
+      "best_text": "106250",
+      "stability": 0.506,
+      "frames_seen": 18,
+      "best_sharpness": 4750.72
+    },
+    {
+      "track_id": 46,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 1464.16
+    },
+    {
+      "track_id": 47,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 44.48
+    },
+    {
+      "track_id": 48,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 4,
+      "best_sharpness": 61.42
+    },
+    {
+      "track_id": 49,
+      "best_text": "2340",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 201.32
+    },
+    {
+      "track_id": 50,
+      "best_text": "106 ون 250",
+      "stability": 0.289,
+      "frames_seen": 72,
+      "best_sharpness": 2708.24
+    },
+    {
+      "track_id": 51,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 27.63
+    },
+    {
+      "track_id": 52,
+      "best_text": "BS7",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 28.83
+    },
+    {
+      "track_id": 53,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 1.5
+    },
+    {
+      "track_id": 54,
+      "best_text": "L5S",
+      "stability": 1.0,
+      "frames_seen": 3,
+      "best_sharpness": 63.25
+    },
+    {
+      "track_id": 55,
+      "best_text": "Bholhchs",
+      "stability": 0.296,
+      "frames_seen": 6,
+      "best_sharpness": 284.19
+    },
+    {
+      "track_id": 56,
+      "best_text": "106 250",
+      "stability": 0.535,
+      "frames_seen": 2,
+      "best_sharpness": 332.88
+    },
+    {
+      "track_id": 57,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 2,
+      "best_sharpness": 4421.16
+    },
+    {
+      "track_id": 58,
+      "best_text": "169",
+      "stability": 0.382,
+      "frames_seen": 11,
+      "best_sharpness": 1347.23
+    },
+    {
+      "track_id": 59,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 23.91
+    },
+    {
+      "track_id": 60,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 323.91
+    },
+    {
+      "track_id": 61,
+      "best_text": "00044-12007",
+      "stability": 0.434,
+      "frames_seen": 37,
+      "best_sharpness": 5855.76
+    },
+    {
+      "track_id": 62,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 80,
+      "best_sharpness": 4678.98
+    },
+    {
+      "track_id": 63,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 2172.02
+    },
+    {
+      "track_id": 64,
+      "best_text": "16 زا 7723",
+      "stability": 0.352,
+      "frames_seen": 74,
+      "best_sharpness": 1363.27
+    },
+    {
+      "track_id": 65,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 8,
+      "best_sharpness": 19.27
+    },
+    {
+      "track_id": 66,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 3270.59
+    },
+    {
+      "track_id": 67,
+      "best_text": "transf rmer",
+      "stability": 0.427,
+      "frames_seen": 58,
+      "best_sharpness": 4101.99
+    },
+    {
+      "track_id": 68,
+      "best_text": "أوع",
+      "stability": 1.0,
+      "frames_seen": 2,
+      "best_sharpness": 8.04
+    },
+    {
+      "track_id": 69,
+      "best_text": "55-284099",
+      "stability": 0.146,
+      "frames_seen": 66,
+      "best_sharpness": 1638.02
+    },
+    {
+      "track_id": 70,
+      "best_text": "一 الة 通",
+      "stability": 1.0,
+      "frames_seen": 4,
+      "best_sharpness": 2163.08
+    },
+    {
+      "track_id": 71,
+      "best_text": "٧٩٩",
+      "stability": 1.0,
+      "frames_seen": 1,
+      "best_sharpness": 144.0
+    },
+    {
+      "track_id": 72,
+      "best_text": "264716 ن ت",
+      "stability": 0.638,
+      "frames_seen": 58,
+      "best_sharpness": 10107.82
+    },
+    {
+      "track_id": 73,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 19,
+      "best_sharpness": 3955.66
+    },
+    {
+      "track_id": 74,
+      "best_text": "189 رنس 6200",
+      "stability": 0.34,
+      "frames_seen": 11,
+      "best_sharpness": 1837.07
+    },
+    {
+      "track_id": 75,
+      "best_text": "FJ686VY",
+      "stability": 1.0,
+      "frames_seen": 53,
+      "best_sharpness": 11269.12
+    },
+    {
+      "track_id": 76,
+      "best_text": "SUBSCRIBED",
+      "stability": 1.0,
+      "frames_seen": 18,
+      "best_sharpness": 2663.5
+    },
+    {
+      "track_id": 77,
+      "best_text": "nae ا pots",
+      "stability": 1.0,
+      "frames_seen": 5,
+      "best_sharpness": 1808.8
+    },
+    {
+      "track_id": 78,
+      "best_text": "22 ن 289",
+      "stability": 0.343,
+      "frames_seen": 39,
+      "best_sharpness": 3844.46
+    },
+    {
+      "track_id": 79,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1,
+      "best_sharpness": 688.08
+    },
+    {
+      "track_id": 80,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 13,
+      "best_sharpness": 6862.47
+    }
+  ],
+  "elapsed_sec": 2202.9,
+  "fps": 0.82,
+  "device_used": "cpu"
+}

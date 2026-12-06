@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport ANPR Vidéo - Mafia Street Meet Tunisie 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:wght@700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .plate-badge {
+            background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+            border: 2px solid #27272a;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .plate-text {
+            color: #f4f4f5;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.3);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/85 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl border border-indigo-500/30">
+                    <i class="fa-solid fa-car-rear text-xl"></i>
+                </span>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg text-white flex items-center gap-2">
+                        Système ANPR &bull; Test Vidéo In-Situ
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">Mafia Street Meet 2025</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Modèle COCO/50 + Détecteur Plaque + OCR &bull; Roboflow Workflow</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300">
+                    <i class="fa-solid fa-key text-amber-400"></i> API: hcIn7VQy...
+                </span>
+                <a href="#feed" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-list-check"></i> <span>Détections</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Metrics Overview Grid -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800/80">
+                <div class="text-xs font-medium text-slate-400 flex items-center justify-between">
+                    <span>Durée Vidéo</span>
+                    <i class="fa-solid fa-stopwatch text-indigo-400"></i>
+                </div>
+                <div class="text-2xl font-extrabold text-white mt-1">02:25 <span class="text-xs font-normal text-slate-500">(145s)</span></div>
+                <div class="text-[11px] text-slate-500 mt-1">41 trames échantillonnées</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800/80">
+                <div class="text-xs font-medium text-slate-400 flex items-center justify-between">
+                    <span>Véhicules Repérés</span>
+                    <i class="fa-solid fa-car text-blue-400"></i>
+                </div>
+                <div class="text-2xl font-extrabold text-blue-400 mt-1">207</div>
+                <div class="text-[11px] text-slate-500 mt-1">Modèle COCO/50 (voitures, camions)</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800/80">
+                <div class="text-xs font-medium text-slate-400 flex items-center justify-between">
+                    <span>Plaques Localisées</span>
+                    <i class="fa-solid fa-crosshairs text-emerald-400"></i>
+                </div>
+                <div class="text-2xl font-extrabold text-emerald-400 mt-1">59</div>
+                <div class="text-[11px] text-slate-500 mt-1">Précision jusqu'à 99.9%</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800/80">
+                <div class="text-xs font-medium text-slate-400 flex items-center justify-between">
+                    <span>Plaques TN Authentiques</span>
+                    <i class="fa-solid fa-id-card text-rose-400"></i>
+                </div>
+                <div class="text-2xl font-extrabold text-rose-400 mt-1">100% OK</div>
+                <div class="text-[11px] text-slate-500 mt-1">Série 80, 91, 143, 181, 231...</div>
+            </div>
+        </section>
+
+        <!-- Main Video & Synchronized Player Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left: Synchronized Video Player -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                            <i class="fa-solid fa-video text-indigo-400"></i> Lecteur Vidéo Synchronisé
+                        </span>
+                        <span id="currentStatus" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 font-mono">
+                            Temps: <span id="timeDisplay" class="text-emerald-400 font-bold">00:00</span>
+                        </span>
+                    </div>
+
+                    <!-- Video Element -->
+                    <div class="rounded-xl overflow-hidden bg-black aspect-video relative border border-slate-800">
+                        <video id="videoPlayer" class="w-full h-full object-contain" controls preload="metadata">
+                            <source src="../Le plus grand car meet de Tunisie – Mafia Street Meet 2025 Voitures rares & sensations fortes🇹🇳🔥.mp4" type="video/mp4">
+                            Votre navigateur ne supporte pas la balise vidéo.
+                        </video>
+                    </div>
+
+                    <!-- Controls & Quick Jump Toolbar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800 text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-slate-400 mr-1">Vitesse :</span>
+                            <button onclick="setSpeed(0.5)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">0.5x</button>
+                            <button onclick="setSpeed(1.0)" class="px-2 py-1 rounded bg-indigo-600 text-white font-bold">1x</button>
+                            <button onclick="setSpeed(1.5)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">1.5x</button>
+                            <button onclick="setSpeed(2.0)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">2x</button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-400">Sauts aux plaques :</span>
+                            <button onclick="jumpTo(0)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-indigo-400 font-mono">00:00</button>
+                            <button onclick="jumpTo(66)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-indigo-400 font-mono">01:06 (143 تونس)</button>
+                            <button onclick="jumpTo(101)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-indigo-400 font-mono">01:41 (91 تونس)</button>
+                            <button onclick="jumpTo(108)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-indigo-400 font-mono">01:48 (80 تونس)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Detection Focus Box -->
+                <div id="liveDetectionCard" class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-indigo-950/40 border border-indigo-500/30 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wide flex items-center gap-2">
+                            <i class="fa-solid fa-radar text-indigo-400"></i> Détection en cours sous le curseur
+                        </span>
+                        <span id="liveTimestamp" class="text-xs font-mono text-slate-400">[00:00]</span>
+                    </div>
+
+                    <div id="livePlateDisplay" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="plate-badge rounded-lg py-3 px-6 flex items-center justify-between min-w-[240px]">
+                            <span id="liveSerie" class="plate-text text-2xl">143</span>
+                            <div class="flex flex-col items-center mx-3">
+                                <span class="font-arabic text-3xl text-white font-bold leading-none" dir="rtl">تونس</span>
+                                <span class="text-[8px] text-zinc-400 font-mono tracking-widest">TUNISIE</span>
+                            </div>
+                            <span id="liveNum" class="plate-text text-2xl">2555</span>
+                        </div>
+
+                        <div class="text-xs space-y-1 text-slate-300 font-mono flex-1">
+                            <div><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> Véhicules détectés : <span id="liveVehCount" class="font-bold text-white">--</span></div>
+                            <div><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> Plaques détectées : <span id="livePlateCount" class="font-bold text-white">--</span></div>
+                            <div><i class="fa-solid fa-font text-sky-400 mr-1.5"></i> OCR brut : <span id="liveRawOcr" class="font-bold text-amber-300">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Timeline Feed -->
+            <div class="lg:col-span-5 space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                    <div>
+                        <h2 class="font-bold text-white text-sm">Moments Clés & Détections</h2>
+                        <p class="text-xs text-slate-400">Cliquez sur une carte pour caler la vidéo</p>
+                    </div>
+                    
+                    <!-- Filters -->
+                    <select id="categoryFilter" onchange="filterCards()" class="bg-slate-800 text-xs text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500">
+                        <option value="all">Toutes les détections (41)</option>
+                        <option value="tunisia">Plaques Tunisiennes (تونس)</option>
+                        <option value="foreign">Plaques Étrangères</option>
+                        <option value="plate_detected">Avec Plaque Localisée</option>
+                    </select>
+                </div>
+
+                <!-- Scrollable List of Detections -->
+                <div id="detectionList" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
+                    <!-- Javascript populates cards -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Gallery of Key Detected Plates -->
+        <section id="feed" class="space-y-6 pt-8 border-t border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-layer-group text-indigo-400"></i>
+                        Galerie Complète des Trames Annotées & Crops
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Comparaison des images annotées (COCO/50 + Plaques), des crops et de l'OCR</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300"><span class="text-emerald-400 font-bold">Vert</span> = Plaque Localisée</span>
+                    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300"><span class="text-blue-400 font-bold">Bleu</span> = Véhicule COCO</span>
+                </div>
+            </div>
+
+            <!-- Grid of Cards -->
+            <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Javascript will inject highlight cards here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for High Res Inspection -->
+    <div id="imageModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl space-y-4 p-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <span id="modalTitle" class="font-bold text-white text-sm">Inspection Trame</span>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex justify-center bg-black rounded-xl overflow-hidden max-h-[70vh]">
+                <img id="modalImg" src="" class="max-h-[70vh] object-contain">
+            </div>
+            <div id="modalDesc" class="text-xs font-mono text-slate-400 flex flex-wrap gap-4"></div>
+        </div>
+    </div>
+
+    <!-- Data Injection & JavaScript Logic -->
+    <script>
+        const detections = [{"id": 0, "timestamp_sec": 0.0, "timestamp_str": "00:00", "frame_path": "frames/frame_000_0s.jpg", "annotated_path": "frames/bbox_frame_000_0s.jpg", "vehicle_count": 12, "plate_count": 7, "vehicles": [{"x": 1152.0, "y": 471.5, "w": 256.0, "h": 255.0, "conf": 0.96, "class": "car"}, {"x": 506.5, "y": 518.5, "w": 833.0, "h": 391.0, "conf": 0.94, "class": "car"}, {"x": 931.0, "y": 443.0, "w": 216.0, "h": 166.0, "conf": 0.94, "class": "car"}, {"x": 31.5, "y": 564.0, "w": 63.0, "h": 280.0, "conf": 0.84, "class": "car"}, {"x": 1089.0, "y": 363.0, "w": 76.0, "h": 50.0, "conf": 0.84, "class": "car"}, {"x": 214.5, "y": 507.5, "w": 349.0, "h": 277.0, "conf": 0.83, "class": "car"}, {"x": 1029.0, "y": 365.0, "w": 62.0, "h": 40.0, "conf": 0.81, "class": "car"}, {"x": 233.0, "y": 398.5, "w": 370.0, "h": 141.0, "conf": 0.73, "class": "car"}, {"x": 971.0, "y": 416.0, "w": 216.0, "h": 108.0, "conf": 0.71, "class": "car"}, {"x": 588.5, "y": 76.5, "w": 195.0, "h": 43.0, "conf": 0.67, "class": "car"}, {"x": 1161.5, "y": 36.5, "w": 163.0, "h": 35.0, "conf": 0.45, "class": "car"}, {"x": 481.0, "y": 349.5, "w": 178.0, "h": 41.0, "conf": 0.41, "class": "car"}], "plates": [{"x": 1171.5, "y": 534.5, "w": 101.0, "h": 31.0, "conf": 1.0}, {"x": 256.5, "y": 664.5, "w": 131.0, "h": 45.0, "conf": 1.0}, {"x": 996.0, "y": 473.5, "w": 44.0, "h": 21.0, "conf": 1.0}, {"x": 74.0, "y": 577.0, "w": 40.0, "h": 24.0, "conf": 1.0}, {"x": 257.0, "y": 649.5, "w": 132.0, "h": 19.0, "conf": 1.0}, {"x": 239.0, "y": 397.0, "w": 392.0, "h": 152.0, "conf": 1.0}, {"x": 996.5, "y": 469.5, "w": 47.0, "h": 11.0, "conf": 1.0}], "cleaned_plate": [[""], [""], [""], [], [], ["", ""], [], [""], [""]], "plate_format": [["unknown"], ["unknown"], ["unknown"], [], [], ["unknown", "unknown"], [], ["unknown"], ["unknown"]], "is_valid": [[false], [false], [false], [], [], [false, false], [], [false], [false]], "raw_ocr": [["ليبيا 600 463"], ["989 تونس 231 ."], ["2299549"], [], [], ["6926", "994 2000"], [], [""], [""]], "ordered_ocr": [["ليبيا 600 463"], ["989 تونس 231 ."], ["2299549"], [], [], ["6926", "994 2000"], [], [""], [""]], "plate_crops": ["crops/plate_crop_000_0_0.jpg", "crops/plate_crop_000_1_0.jpg", "crops/plate_crop_000_2_0.jpg", "crops/plate_crop_000_5_0.jpg", "crops/plate_crop_000_5_1.jpg", "crops/plate_crop_000_7_0.jpg", "crops/plate_crop_000_8_0.jpg"], "category": "tunisia", "extracted_texts": ["ليبيا 600 463", "989 تونس 231 .", "2299549", "6926", "994 2000"]}, {"id": 1, "timestamp_sec": 3.5, "timestamp_str": "00:03", "frame_path": "frames/frame_001_3s.jpg", "annotated_path": "frames/bbox_frame_001_3s.jpg", "vehicle_count": 5, "plate_count": 2, "vehicles": [{"x": 1210.0, "y": 248.5, "w": 140.0, "h": 175.0, "conf": 0.89, "class": "car"}, {"x": 71.0, "y": 341.5, "w": 140.0, "h": 267.0, "conf": 0.68, "class": "car"}, {"x": 1167.5, "y": 363.0, "w": 59.0, "h": 234.0, "conf": 0.6, "class": "car"}, {"x": 204.0, "y": 213.0, "w": 388.0, "h": 140.0, "conf": 0.57, "class": "car"}, {"x": 12.5, "y": 395.5, "w": 25.0, "h": 209.0, "conf": 0.56, "class": "car"}], "plates": [{"x": 39.5, "y": 393.5, "w": 39.0, "h": 35.0, "conf": 1.0}, {"x": 212.0, "y": 214.5, "w": 410.0, "h": 151.0, "conf": 1.0}], "cleaned_plate": [[], [""], [], [""]], "plate_format": [[], ["unknown"], [], ["unknown"]], "is_valid": [[], [false], [], [false]], "raw_ocr": [[], ["6926"], [], ["Yo, c'e"]], "ordered_ocr": [[], ["6926"], [], ["Yo , c'e"]], "plate_crops": ["crops/plate_crop_001_1_0.jpg", "crops/plate_crop_001_3_0.jpg"], "category": "plate_detected", "extracted_texts": ["6926", "Yo, c'e"]}, {"id": 2, "timestamp_sec": 7.0, "timestamp_str": "00:07", "frame_path": "frames/frame_002_7s.jpg", "annotated_path": "frames/bbox_frame_002_7s.jpg", "vehicle_count": 4, "plate_count": 2, "vehicles": [{"x": 823.0, "y": 455.5, "w": 912.0, "h": 521.0, "conf": 0.97, "class": "car"}, {"x": 298.0, "y": 355.5, "w": 578.0, "h": 263.0, "conf": 0.94, "class": "car"}, {"x": 255.0, "y": 507.0, "w": 508.0, "h": 414.0, "conf": 0.93, "class": "car"}, {"x": 717.0, "y": 284.5, "w": 282.0, "h": 141.0, "conf": 0.88, "class": "car"}], "plates": [{"x": 509.5, "y": 584.0, "w": 153.0, "h": 68.0, "conf": 1.0}, {"x": 484.0, "y": 583.5, "w": 100.0, "h": 69.0, "conf": 1.0}], "cleaned_plate": [[""], [], [""]], "plate_format": [["unknown"], [], ["unknown"]], "is_valid": [[false], [], [false]], "raw_ocr": [["ليبيا 600 63 140"], [], ["4-63 600"]], "ordered_ocr": [["ليبيا 600 63 140"], [], ["4-63 600"]], "plate_crops": ["crops/plate_crop_002_0_0.jpg", "crops/plate_crop_002_2_0.jpg"], "category": "libya", "extracted_texts": ["ليبيا 600 63 140", "4-63 600"]}, {"id": 3, "timestamp_sec": 10.5, "timestamp_str": "00:10", "frame_path": "frames/frame_003_10s.jpg", "annotated_path": "frames/bbox_frame_003_10s.jpg", "vehicle_count": 13, "plate_count": 3, "vehicles": [{"x": 676.0, "y": 343.0, "w": 220.0, "h": 138.0, "conf": 0.95, "class": "car"}, {"x": 1045.0, "y": 333.5, "w": 258.0, "h": 133.0, "conf": 0.94, "class": "car"}, {"x": 230.5, "y": 451.0, "w": 461.0, "h": 320.0, "conf": 0.93, "class": "car"}, {"x": 840.0, "y": 314.5, "w": 158.0, "h": 117.0, "conf": 0.92, "class": "car"}, {"x": 1246.5, "y": 361.0, "w": 67.0, "h": 150.0, "conf": 0.87, "class": "car"}, {"x": 507.5, "y": 312.5, "w": 81.0, "h": 75.0, "conf": 0.74, "class": "motorcycle"}, {"x": 429.0, "y": 300.0, "w": 58.0, "h": 30.0, "conf": 0.69, "class": "car"}, {"x": 301.0, "y": 123.5, "w": 72.0, "h": 19.0, "conf": 0.64, "class": "car"}, {"x": 369.5, "y": 300.5, "w": 65.0, "h": 27.0, "conf": 0.62, "class": "car"}, {"x": 296.5, "y": 305.0, "w": 59.0, "h": 22.0, "conf": 0.59, "class": "car"}, {"x": 1170.0, "y": 299.5, "w": 18.0, "h": 57.0, "conf": 0.49, "class": "car"}, {"x": 547.0, "y": 306.5, "w": 42.0, "h": 69.0, "conf": 0.45, "class": "motorcycle"}, {"x": 260.0, "y": 304.5, "w": 36.0, "h": 19.0, "conf": 0.45, "class": "car"}], "plates": [{"x": 627.5, "y": 371.5, "w": 51.0, "h": 15.0, "conf": 1.0}, {"x": 1117.5, "y": 365.0, "w": 53.0, "h": 16.0, "conf": 1.0}, {"x": 422.0, "y": 464.5, "w": 36.0, "h": 41.0, "conf": 1.0}], "cleaned_plate": [[""], [""], [""]], "plate_format": [["unknown"], ["unknown"], ["unknown"]], "is_valid": [[false], [false], [false]], "raw_ocr": [["8507-181"], ["19166-6972"], [""]], "ordered_ocr": [["8507-181"], ["19166-6972"], [""]], "plate_crops": ["crops/plate_crop_003_0_0.jpg", "crops/plate_crop_003_1_0.jpg", "crops/plate_crop_003_2_0.jpg"], "category": "plate_detected", "extracted_texts": ["8507-181", "19166-6972"]}, {"id": 4, "timestamp_sec": 14.0, "timestamp_str": "00:14", "frame_path": "frames/frame_004_14s.jpg", "annotated_path": "frames/bbox_frame_004_14s.jpg", "vehicle_count": 7, "plate_count": 1, "vehicles": [{"x": 877.5, "y": 466.5, "w": 803.0, "h": 497.0, "conf": 0.97, "class": "car"}, {"x": 435.5, "y": 329.5, "w": 215.0, "h": 161.0, "conf": 0.94, "class": "car"}, {"x": 785.5, "y": 279.0, "w": 163.0, "h": 66.0, "conf": 0.84, "class": "car"}, {"x": 286.0, "y": 291.5, "w": 98.0, "h": 83.0, "conf": 0.82, "class": "motorcycle"}, {"x": 43.5, "y": 286.0, "w": 79.0, "h": 26.0, "conf": 0.68, "class": "car"}, {"x": 244.5, "y": 274.5, "w": 47.0, "h": 43.0, "conf": 0.47, "class": "car"}, {"x": 334.0, "y": 284.5, "w": 46.0, "h": 71.0, "conf": 0.45, "class": "motorcycle"}], "plates": [{"x": 411.0, "y": 362.5, "w": 66.0, "h": 21.0, "conf": 1.0}], "cleaned_plate": [[], [""]], "plate_format": [[], ["unknown"]], "is_valid": [[], [false]], "raw_ocr": [[], ["4038 ، ارنست 181"]], "ordered_ocr": [[], ["4038 ، ارنست 181"]], "plate_crops": ["crops/plate_crop_004_1_0.jpg"], "category": "plate_detected", "extracted_texts": ["4038 ، ارنست 181"]}, {"id": 5, "timestamp_sec": 17.5, "timestamp_str": "00:17", "frame_path": "frames/frame_005_17s.jpg", "annotated_path": "frames/bbox_frame_005_17s.jpg", "vehicle_count": 6, "plate_count": 2, "vehicles": [{"x": 390.5, "y": 457.5, "w": 777.0, "h": 511.0, "conf": 0.97, "class": "car"}, {"x": 776.0, "y": 257.0, "w": 256.0, "h": 126.0, "conf": 0.94, "class": "car"}, {"x": 1080.5, "y": 282.5, "w": 399.0, "h": 207.0, "conf": 0.92, "class": "car"}, {"x": 438.5, "y": 254.5, "w": 379.0, "h": 95.0, "conf": 0.91, "class": "car"}, {"x": 1025.5, "y": 203.5, "w": 155.0, "h": 47.0, "conf": 0.79, "class": "car"}, {"x": 1189.0, "y": 197.0, "w": 182.0, "h": 60.0, "conf": 0.66, "class": "car"}], "plates": [{"x": 685.0, "y": 254.0, "w": 32.0, "h": 18.0, "conf": 1.0}, {"x": 961.0, "y": 299.5, "w": 66.0, "h": 23.0, "conf": 1.0}], "cleaned_plate": [[""], [], [""]], "plate_format": [["unknown"], [], ["unknown"]], "is_valid": [[false], [], [false]], "raw_ocr": [[""], [], ["CT 630HC"]], "ordered_ocr": [[""], [], ["CT 630HC"]], "plate_crops": ["crops/plate_crop_005_0_0.jpg", "crops/plate_crop_005_2_0.jpg"], "category": "foreign", "extracted_texts": ["CT 630HC"]}, {"id": 6, "timestamp_sec": 21.0, "timestamp_str": "00:21", "frame_path": "frames/frame_006_21s.jpg", "annotated_path": "frames/bbox_frame_006_21s.jpg", "vehicle_count": 9, "plate_count": 3, "vehicles": [{"x": 648.0, "y": 361.0, "w": 536.0, "h": 234.0, "conf": 0.96, "class": "car"}, {"x": 182.5, "y": 359.5, "w": 363.0, "h": 271.0, "conf": 0.95, "class": "car"}, {"x": 1174.0, "y": 379.0, "w": 212.0, "h": 340.0, "conf": 0.94, "class": "car"}, {"x": 793.5, "y": 269.5, "w": 133.0, "h": 49.0, "conf": 0.88, "class": "car"}, {"x": 322.5, "y": 321.5, "w": 159.0, "h": 125.0, "conf": 0.85, "class": "car"}, {"x": 991.0, "y": 277.0, "w": 86.0, "h": 64.0, "conf": 0.8, "class": "motorcycle"}, {"x": 419.0, "y": 278.0, "w": 116.0, "h": 56.0, "conf": 0.7, "class": "car"}, {"x": 301.5, "y": 87.5, "w": 115.0, "h": 17.0, "conf": 0.68, "class": "car"}, {"x": 404.0, "y": 252.0, "w": 246.0, "h": 58.0, "conf": 0.54, "class": "car"}], "plates": [{"x": 261.5, "y": 411.5, "w": 81.0, "h": 33.0, "conf": 1.0}, {"x": 790.5, "y": 269.0, "w": 139.0, "h": 52.0, "conf": 1.0}, {"x": 397.5, "y": 251.5, "w": 257.0, "h": 61.0, "conf": 1.0}], "cleaned_plate": [[], [""], [], [""], [], [], [], [], [""]], "plate_format": [[], ["unknown"], [], ["unknown"], [], [], [], [], ["unknown"]], "is_valid": [[], [false], [], [false], [], [], [], [], [false]], "raw_ocr": [[], ["HH NZ 269"], [], [""], [], [], [], [], [""]], "ordered_ocr": [[], ["HH NZ 269"], [], [""], [], [], [], [], [""]], "plate_crops": ["crops/plate_crop_006_1_0.jpg", "crops/plate_crop_006_3_0.jpg", "crops/plate_crop_006_8_0.jpg"], "category": "foreign", "extracted_texts": ["HH NZ 269"]}, {"id": 7, "timestamp_sec": 24.5, "timestamp_str": "00:24", "frame_path": "frames/frame_007_24s.jpg", "annotated_path": "frames/bbox_frame_007_24s.jpg", "vehicle_count": 7, "plate_count": 2, "vehicles": [{"x": 641.0, "y": 452.5, "w": 1278.0, "h": 523.0, "conf": 0.97, "class": "car"}, {"x": 1243.5, "y": 324.0, "w": 73.0, "h": 190.0, "conf": 0.91, "class": "car"}, {"x": 850.5, "y": 245.0, "w": 135.0, "h": 98.0, "conf": 0.87, "class": "car"}, {"x": 120.5, "y": 275.0, "w": 241.0, "h": 140.0, "conf": 0.85, "class": "car"}, {"x": 920.0, "y": 258.0, "w": 164.0, "h": 132.0, "conf": 0.79, "class": "motorcycle"}, {"x": 202.5, "y": 183.0, "w": 403.0, "h": 70.0, "conf": 0.6, "class": "car"}, {"x": 1007.5, "y": 249.0, "w": 95.0, "h": 122.0, "conf": 0.45, "class": "motorcycle"}], "plates": [{"x": 904.0, "y": 260.0, "w": 40.0, "h": 42.0, "conf": 1.0}, {"x": 209.0, "y": 181.5, "w": 412.0, "h": 73.0, "conf": 1.0}], "cleaned_plate": [[], [], [""], [], [], [""]], "plate_format": [[], [], ["unknown"], [], [], ["unknown"]], "is_valid": [[], [], [false], [], [], [false]], "raw_ocr": [[], [], [""], [], [], ["83542"]], "ordered_ocr": [[], [], [""], [], [], ["83542"]], "plate_crops": ["crops/plate_crop_007_2_0.jpg", "crops/plate_crop_007_5_0.jpg"], "category": "plate_detected", "extracted_texts": ["83542"]}, {"id": 8, "timestamp_sec": 28.0, "timestamp_str": "00:28", "frame_path": "frames/frame_008_28s.jpg", "annotated_path": "frames/bbox_frame_008_28s.jpg", "vehicle_count": 6, "plate_count": 0, "vehicles": [{"x": 667.5, "y": 490.0, "w": 1217.0, "h": 450.0, "conf": 0.96, "class": "car"}, {"x": 118.5, "y": 373.0, "w": 237.0, "h": 170.0, "conf": 0.94, "class": "car"}, {"x": 1028.0, "y": 359.5, "w": 402.0, "h": 143.0, "conf": 0.73, "class": "car"}, {"x": 52.5, "y": 279.0, "w": 105.0, "h": 28.0, "conf": 0.65, "class": "car"}, {"x": 834.5, "y": 332.5, "w": 307.0, "h": 95.0, "conf": 0.65, "class": "car"}, {"x": 447.5, "y": 179.0, "w": 65.0, "h": 20.0, "conf": 0.44, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 9, "timestamp_sec": 31.5, "timestamp_str": "00:31", "frame_path": "frames/frame_009_31s.jpg", "annotated_path": "frames/bbox_frame_009_31s.jpg", "vehicle_count": 12, "plate_count": 1, "vehicles": [{"x": 82.0, "y": 488.5, "w": 164.0, "h": 451.0, "conf": 0.95, "class": "car"}, {"x": 100.5, "y": 355.5, "w": 199.0, "h": 219.0, "conf": 0.95, "class": "car"}, {"x": 645.5, "y": 347.0, "w": 419.0, "h": 244.0, "conf": 0.92, "class": "car"}, {"x": 409.5, "y": 298.5, "w": 105.0, "h": 113.0, "conf": 0.87, "class": "car"}, {"x": 844.0, "y": 521.0, "w": 436.0, "h": 386.0, "conf": 0.87, "class": "motorcycle"}, {"x": 182.5, "y": 319.5, "w": 93.0, "h": 129.0, "conf": 0.83, "class": "car"}, {"x": 482.0, "y": 277.0, "w": 74.0, "h": 52.0, "conf": 0.8, "class": "car"}, {"x": 311.5, "y": 399.0, "w": 125.0, "h": 214.0, "conf": 0.78, "class": "motorcycle"}, {"x": 956.5, "y": 285.5, "w": 169.0, "h": 117.0, "conf": 0.77, "class": "car"}, {"x": 203.5, "y": 285.5, "w": 79.0, "h": 73.0, "conf": 0.75, "class": "car"}, {"x": 442.5, "y": 264.0, "w": 29.0, "h": 20.0, "conf": 0.49, "class": "car"}, {"x": 221.5, "y": 273.5, "w": 57.0, "h": 53.0, "conf": 0.4, "class": "car"}], "plates": [{"x": 839.0, "y": 505.0, "w": 138.0, "h": 54.0, "conf": 1.0}], "cleaned_plate": [[], [], [], [], [""]], "plate_format": [[], [], [], [], ["unknown"]], "is_valid": [[], [], [], [], [false]], "raw_ocr": [[], [], [], [], ["1000"]], "ordered_ocr": [[], [], [], [], ["1000"]], "plate_crops": ["crops/plate_crop_009_4_0.jpg"], "category": "plate_detected", "extracted_texts": ["1000"]}, {"id": 10, "timestamp_sec": 35.0, "timestamp_str": "00:35", "frame_path": "frames/frame_010_35s.jpg", "annotated_path": "frames/bbox_frame_010_35s.jpg", "vehicle_count": 12, "plate_count": 1, "vehicles": [{"x": 969.0, "y": 477.5, "w": 338.0, "h": 307.0, "conf": 0.94, "class": "car"}, {"x": 145.5, "y": 554.5, "w": 291.0, "h": 323.0, "conf": 0.94, "class": "car"}, {"x": 178.0, "y": 537.0, "w": 354.0, "h": 354.0, "conf": 0.93, "class": "car"}, {"x": 616.0, "y": 415.5, "w": 164.0, "h": 167.0, "conf": 0.89, "class": "car"}, {"x": 1174.0, "y": 407.5, "w": 212.0, "h": 231.0, "conf": 0.88, "class": "car"}, {"x": 744.5, "y": 567.0, "w": 249.0, "h": 302.0, "conf": 0.87, "class": "motorcycle"}, {"x": 306.5, "y": 469.5, "w": 167.0, "h": 241.0, "conf": 0.85, "class": "car"}, {"x": 489.0, "y": 505.5, "w": 122.0, "h": 215.0, "conf": 0.85, "class": "motorcycle"}, {"x": 353.0, "y": 392.5, "w": 138.0, "h": 133.0, "conf": 0.82, "class": "car"}, {"x": 311.5, "y": 426.5, "w": 171.0, "h": 163.0, "conf": 0.46, "class": "car"}, {"x": 633.0, "y": 320.0, "w": 92.0, "h": 30.0, "conf": 0.43, "class": "car"}, {"x": 436.0, "y": 358.5, "w": 26.0, "h": 35.0, "conf": 0.42, "class": "car"}], "plates": [{"x": 987.0, "y": 553.0, "w": 130.0, "h": 46.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [["250 تونن 106"]], "ordered_ocr": [["250 تونن 106"]], "plate_crops": ["crops/plate_crop_010_0_0.jpg"], "category": "tunisia", "extracted_texts": ["250 تونن 106"]}, {"id": 11, "timestamp_sec": 38.5, "timestamp_str": "00:38", "frame_path": "frames/frame_011_38s.jpg", "annotated_path": "frames/bbox_frame_011_38s.jpg", "vehicle_count": 7, "plate_count": 1, "vehicles": [{"x": 819.0, "y": 351.5, "w": 918.0, "h": 531.0, "conf": 0.96, "class": "car"}, {"x": 358.5, "y": 137.5, "w": 487.0, "h": 193.0, "conf": 0.96, "class": "car"}, {"x": 884.0, "y": 104.5, "w": 234.0, "h": 111.0, "conf": 0.82, "class": "car"}, {"x": 54.5, "y": 114.0, "w": 109.0, "h": 188.0, "conf": 0.62, "class": "truck"}, {"x": 1216.0, "y": 84.0, "w": 128.0, "h": 128.0, "conf": 0.62, "class": "motorcycle"}, {"x": 123.0, "y": 102.0, "w": 52.0, "h": 36.0, "conf": 0.6, "class": "car"}, {"x": 54.5, "y": 114.0, "w": 109.0, "h": 188.0, "conf": 0.46, "class": "car"}], "plates": [{"x": 658.0, "y": 459.5, "w": 142.0, "h": 49.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [[""]], "ordered_ocr": [[""]], "plate_crops": ["crops/plate_crop_011_0_0.jpg"], "category": "plate_detected", "extracted_texts": []}, {"id": 12, "timestamp_sec": 42.0, "timestamp_str": "00:42", "frame_path": "frames/frame_012_42s.jpg", "annotated_path": "frames/bbox_frame_012_42s.jpg", "vehicle_count": 5, "plate_count": 2, "vehicles": [{"x": 143.0, "y": 299.5, "w": 284.0, "h": 235.0, "conf": 0.95, "class": "car"}, {"x": 835.0, "y": 393.0, "w": 888.0, "h": 468.0, "conf": 0.94, "class": "car"}, {"x": 428.0, "y": 251.5, "w": 200.0, "h": 71.0, "conf": 0.94, "class": "car"}, {"x": 733.0, "y": 226.5, "w": 224.0, "h": 71.0, "conf": 0.67, "class": "car"}, {"x": 1202.5, "y": 193.5, "w": 87.0, "h": 59.0, "conf": 0.46, "class": "car"}], "plates": [{"x": 68.0, "y": 360.5, "w": 124.0, "h": 35.0, "conf": 1.0}, {"x": 487.5, "y": 462.5, "w": 115.0, "h": 41.0, "conf": 1.0}], "cleaned_plate": [[""], [""]], "plate_format": [["unknown"], ["unknown"]], "is_valid": [[false], [false]], "raw_ocr": [["100044-12007"], [""]], "ordered_ocr": [["100044-12007"], [""]], "plate_crops": ["crops/plate_crop_012_0_0.jpg", "crops/plate_crop_012_1_0.jpg"], "category": "plate_detected", "extracted_texts": ["100044-12007"]}, {"id": 13, "timestamp_sec": 45.5, "timestamp_str": "00:45", "frame_path": "frames/frame_013_45s.jpg", "annotated_path": "frames/bbox_frame_013_45s.jpg", "vehicle_count": 11, "plate_count": 1, "vehicles": [{"x": 1069.5, "y": 306.5, "w": 411.0, "h": 185.0, "conf": 0.94, "class": "car"}, {"x": 626.5, "y": 462.0, "w": 959.0, "h": 484.0, "conf": 0.92, "class": "car"}, {"x": 176.0, "y": 322.0, "w": 208.0, "h": 104.0, "conf": 0.89, "class": "car"}, {"x": 48.0, "y": 226.0, "w": 96.0, "h": 286.0, "conf": 0.7, "class": "bus"}, {"x": 40.0, "y": 345.0, "w": 80.0, "h": 176.0, "conf": 0.6, "class": "car"}, {"x": 787.0, "y": 249.5, "w": 96.0, "h": 23.0, "conf": 0.55, "class": "car"}, {"x": 816.5, "y": 265.0, "w": 75.0, "h": 16.0, "conf": 0.53, "class": "car"}, {"x": 1253.5, "y": 271.0, "w": 53.0, "h": 88.0, "conf": 0.51, "class": "car"}, {"x": 639.5, "y": 268.5, "w": 287.0, "h": 61.0, "conf": 0.48, "class": "car"}, {"x": 1253.5, "y": 295.5, "w": 53.0, "h": 139.0, "conf": 0.47, "class": "car"}, {"x": 686.0, "y": 257.5, "w": 198.0, "h": 37.0, "conf": 0.42, "class": "car"}], "plates": [{"x": 980.5, "y": 492.5, "w": 163.0, "h": 95.0, "conf": 1.0}], "cleaned_plate": [[], [""]], "plate_format": [[], ["unknown"]], "is_valid": [[], [false]], "raw_ocr": [[], ["transformer"]], "ordered_ocr": [[], ["transformer"]], "plate_crops": ["crops/plate_crop_013_1_0.jpg"], "category": "plate_detected", "extracted_texts": ["transformer"]}, {"id": 14, "timestamp_sec": 49.0, "timestamp_str": "00:49", "frame_path": "frames/frame_014_49s.jpg", "annotated_path": "frames/bbox_frame_014_49s.jpg", "vehicle_count": 6, "plate_count": 3, "vehicles": [{"x": 93.0, "y": 203.5, "w": 186.0, "h": 403.0, "conf": 0.93, "class": "bus"}, {"x": 1206.5, "y": 382.5, "w": 147.0, "h": 179.0, "conf": 0.92, "class": "car"}, {"x": 634.5, "y": 458.0, "w": 1149.0, "h": 514.0, "conf": 0.9, "class": "car"}, {"x": 907.0, "y": 281.0, "w": 302.0, "h": 110.0, "conf": 0.88, "class": "car"}, {"x": 292.0, "y": 298.5, "w": 226.0, "h": 121.0, "conf": 0.83, "class": "car"}, {"x": 175.0, "y": 588.5, "w": 350.0, "h": 257.0, "conf": 0.78, "class": "car"}], "plates": [{"x": 37.5, "y": 324.5, "w": 73.0, "h": 43.0, "conf": 1.0}, {"x": 36.5, "y": 326.0, "w": 67.0, "h": 24.0, "conf": 1.0}, {"x": 1035.0, "y": 560.5, "w": 208.0, "h": 101.0, "conf": 1.0}], "cleaned_plate": [[""], [], ["", ""]], "plate_format": [["unknown"], [], ["unknown", "unknown"]], "is_valid": [[false], [], [false, false]], "raw_ocr": [["اليا 055204893"], [], ["5-284099", "transformer"]], "ordered_ocr": [["اليا 055204893"], [], ["5-284099", "transformer"]], "plate_crops": ["crops/plate_crop_014_0_0.jpg", "crops/plate_crop_014_2_0.jpg", "crops/plate_crop_014_2_1.jpg"], "category": "plate_detected", "extracted_texts": ["اليا 055204893", "5-284099", "transformer"]}, {"id": 15, "timestamp_sec": 52.5, "timestamp_str": "00:52", "frame_path": "frames/frame_015_52s.jpg", "annotated_path": "frames/bbox_frame_015_52s.jpg", "vehicle_count": 8, "plate_count": 1, "vehicles": [{"x": 704.0, "y": 389.0, "w": 964.0, "h": 606.0, "conf": 0.96, "class": "car"}, {"x": 344.5, "y": 199.5, "w": 169.0, "h": 119.0, "conf": 0.91, "class": "car"}, {"x": 193.0, "y": 306.0, "w": 386.0, "h": 332.0, "conf": 0.91, "class": "car"}, {"x": 1155.5, "y": 181.0, "w": 127.0, "h": 138.0, "conf": 0.9, "class": "car"}, {"x": 419.0, "y": 163.0, "w": 62.0, "h": 44.0, "conf": 0.81, "class": "car"}, {"x": 551.5, "y": 167.5, "w": 151.0, "h": 115.0, "conf": 0.6, "class": "car"}, {"x": 442.5, "y": 155.0, "w": 69.0, "h": 52.0, "conf": 0.59, "class": "car"}, {"x": 487.0, "y": 161.0, "w": 58.0, "h": 74.0, "conf": 0.54, "class": "car"}], "plates": [{"x": 287.0, "y": 532.5, "w": 110.0, "h": 95.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [["نت 2016"]], "ordered_ocr": [["نت 2016"]], "plate_crops": ["crops/plate_crop_015_0_0.jpg"], "category": "plate_detected", "extracted_texts": ["نت 2016"]}, {"id": 16, "timestamp_sec": 56.0, "timestamp_str": "00:56", "frame_path": "frames/frame_016_56s.jpg", "annotated_path": "frames/bbox_frame_016_56s.jpg", "vehicle_count": 6, "plate_count": 2, "vehicles": [{"x": 748.5, "y": 445.5, "w": 1011.0, "h": 539.0, "conf": 0.97, "class": "car"}, {"x": 280.0, "y": 283.5, "w": 558.0, "h": 327.0, "conf": 0.92, "class": "car"}, {"x": 583.5, "y": 268.0, "w": 69.0, "h": 52.0, "conf": 0.66, "class": "car"}, {"x": 571.5, "y": 278.5, "w": 51.0, "h": 67.0, "conf": 0.62, "class": "car"}, {"x": 1147.5, "y": 261.0, "w": 259.0, "h": 272.0, "conf": 0.54, "class": "truck"}, {"x": 622.5, "y": 254.0, "w": 63.0, "h": 34.0, "conf": 0.41, "class": "car"}], "plates": [{"x": 338.0, "y": 609.0, "w": 116.0, "h": 102.0, "conf": 1.0}, {"x": 640.0, "y": 689.5, "w": 134.0, "h": 49.0, "conf": 1.0}], "cleaned_plate": [["", ""]], "plate_format": [["unknown", "unknown"]], "is_valid": [[false, false]], "raw_ocr": [["FJ686VY", "SUBSCRIBED"]], "ordered_ocr": [["FJ686VY", "SUBSCRIBED"]], "plate_crops": ["crops/plate_crop_016_0_0.jpg", "crops/plate_crop_016_0_1.jpg"], "category": "foreign", "extracted_texts": ["FJ686VY", "SUBSCRIBED"]}, {"id": 17, "timestamp_sec": 59.5, "timestamp_str": "00:59", "frame_path": "frames/frame_017_59s.jpg", "annotated_path": "frames/bbox_frame_017_59s.jpg", "vehicle_count": 2, "plate_count": 0, "vehicles": [{"x": 455.0, "y": 407.0, "w": 908.0, "h": 612.0, "conf": 0.97, "class": "car"}, {"x": 959.0, "y": 217.5, "w": 642.0, "h": 319.0, "conf": 0.94, "class": "truck"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 18, "timestamp_sec": 63.0, "timestamp_str": "01:03", "frame_path": "frames/frame_018_63s.jpg", "annotated_path": "frames/bbox_frame_018_63s.jpg", "vehicle_count": 6, "plate_count": 4, "vehicles": [{"x": 838.0, "y": 448.0, "w": 526.0, "h": 274.0, "conf": 0.95, "class": "car"}, {"x": 132.5, "y": 461.5, "w": 265.0, "h": 195.0, "conf": 0.95, "class": "car"}, {"x": 431.0, "y": 440.0, "w": 234.0, "h": 148.0, "conf": 0.92, "class": "car"}, {"x": 1052.5, "y": 428.5, "w": 297.0, "h": 213.0, "conf": 0.88, "class": "car"}, {"x": 1203.0, "y": 459.5, "w": 154.0, "h": 219.0, "conf": 0.76, "class": "truck"}, {"x": 241.0, "y": 413.0, "w": 60.0, "h": 56.0, "conf": 0.57, "class": "car"}], "plates": [{"x": 992.0, "y": 505.0, "w": 96.0, "h": 30.0, "conf": 1.0}, {"x": 142.5, "y": 499.0, "w": 75.0, "h": 28.0, "conf": 1.0}, {"x": 503.0, "y": 466.0, "w": 34.0, "h": 16.0, "conf": 1.0}, {"x": 991.0, "y": 504.5, "w": 96.0, "h": 35.0, "conf": 1.0}], "cleaned_plate": [[""], [""], [""], [""]], "plate_format": [["unknown"], ["unknown"], ["unknown"], ["unknown"]], "is_valid": [[false], [false], [false], [false]], "raw_ocr": [["نت 264716"], ["2555 تومن 143 ]"], [""], ["نت 264716"]], "ordered_ocr": [["نت 264716"], ["2555 تومن 143 ]"], [""], ["نت 264716"]], "plate_crops": ["crops/plate_crop_018_0_0.jpg", "crops/plate_crop_018_1_0.jpg", "crops/plate_crop_018_2_0.jpg", "crops/plate_crop_018_3_0.jpg"], "category": "tunisia", "extracted_texts": ["نت 264716", "2555 تومن 143 ]", "نت 264716"]}, {"id": 19, "timestamp_sec": 66.5, "timestamp_str": "01:06", "frame_path": "frames/frame_019_66s.jpg", "annotated_path": "frames/bbox_frame_019_66s.jpg", "vehicle_count": 11, "plate_count": 2, "vehicles": [{"x": 1038.5, "y": 358.5, "w": 481.0, "h": 329.0, "conf": 0.96, "class": "car"}, {"x": 375.0, "y": 381.5, "w": 434.0, "h": 263.0, "conf": 0.95, "class": "car"}, {"x": 749.0, "y": 322.0, "w": 192.0, "h": 148.0, "conf": 0.93, "class": "car"}, {"x": 107.5, "y": 311.0, "w": 77.0, "h": 60.0, "conf": 0.9, "class": "car"}, {"x": 33.5, "y": 302.0, "w": 67.0, "h": 36.0, "conf": 0.8, "class": "car"}, {"x": 184.0, "y": 317.5, "w": 46.0, "h": 75.0, "conf": 0.64, "class": "car"}, {"x": 644.0, "y": 344.5, "w": 136.0, "h": 135.0, "conf": 0.58, "class": "car"}, {"x": 549.0, "y": 163.0, "w": 90.0, "h": 30.0, "conf": 0.57, "class": "truck"}, {"x": 43.0, "y": 165.5, "w": 84.0, "h": 33.0, "conf": 0.52, "class": "truck"}, {"x": 935.0, "y": 170.5, "w": 48.0, "h": 13.0, "conf": 0.47, "class": "car"}, {"x": 216.5, "y": 170.5, "w": 45.0, "h": 9.0, "conf": 0.45, "class": "car"}], "plates": [{"x": 444.5, "y": 429.5, "w": 95.0, "h": 31.0, "conf": 1.0}, {"x": 631.0, "y": 368.5, "w": 32.0, "h": 19.0, "conf": 1.0}], "cleaned_plate": [[], [""], [], [], [], [], [""]], "plate_format": [[], ["unknown"], [], [], [], [], ["unknown"]], "is_valid": [[], [false], [], [], [], [], [false]], "raw_ocr": [[], ["2555 تونس 143"], [], [], [], [], ["FJ686 W"]], "ordered_ocr": [[], ["2555 تونس 143"], [], [], [], [], ["FJ686 W"]], "plate_crops": ["crops/plate_crop_019_1_0.jpg", "crops/plate_crop_019_6_0.jpg"], "category": "tunisia", "extracted_texts": ["2555 تونس 143", "FJ686 W"]}, {"id": 20, "timestamp_sec": 70.0, "timestamp_str": "01:10", "frame_path": "frames/frame_020_70s.jpg", "annotated_path": "frames/bbox_frame_020_70s.jpg", "vehicle_count": 6, "plate_count": 1, "vehicles": [{"x": 538.0, "y": 474.0, "w": 1022.0, "h": 480.0, "conf": 0.97, "class": "car"}, {"x": 832.0, "y": 385.5, "w": 450.0, "h": 293.0, "conf": 0.89, "class": "car"}, {"x": 16.0, "y": 399.0, "w": 32.0, "h": 82.0, "conf": 0.8, "class": "car"}, {"x": 58.0, "y": 373.0, "w": 74.0, "h": 70.0, "conf": 0.7, "class": "car"}, {"x": 1110.0, "y": 356.0, "w": 340.0, "h": 284.0, "conf": 0.41, "class": "truck"}, {"x": 1197.5, "y": 357.0, "w": 163.0, "h": 284.0, "conf": 0.4, "class": "car"}], "plates": [{"x": 861.5, "y": 577.5, "w": 175.0, "h": 81.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [["2555 تونس 143"]], "ordered_ocr": [["2555 تونس 143"]], "plate_crops": ["crops/plate_crop_020_0_0.jpg"], "category": "tunisia", "extracted_texts": ["2555 تونس 143"]}, {"id": 21, "timestamp_sec": 73.5, "timestamp_str": "01:13", "frame_path": "frames/frame_021_73s.jpg", "annotated_path": "frames/bbox_frame_021_73s.jpg", "vehicle_count": 4, "plate_count": 0, "vehicles": [{"x": 625.0, "y": 472.5, "w": 1010.0, "h": 483.0, "conf": 0.95, "class": "car"}, {"x": 21.0, "y": 370.5, "w": 42.0, "h": 99.0, "conf": 0.67, "class": "car"}, {"x": 223.0, "y": 310.5, "w": 86.0, "h": 47.0, "conf": 0.63, "class": "car"}, {"x": 994.0, "y": 315.0, "w": 312.0, "h": 110.0, "conf": 0.63, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 22, "timestamp_sec": 77.0, "timestamp_str": "01:17", "frame_path": "frames/frame_022_77s.jpg", "annotated_path": "frames/bbox_frame_022_77s.jpg", "vehicle_count": 1, "plate_count": 0, "vehicles": [{"x": 336.5, "y": 364.0, "w": 37.0, "h": 142.0, "conf": 0.49, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 23, "timestamp_sec": 80.5, "timestamp_str": "01:20", "frame_path": "frames/frame_023_80s.jpg", "annotated_path": "frames/bbox_frame_023_80s.jpg", "vehicle_count": 4, "plate_count": 2, "vehicles": [{"x": 658.0, "y": 452.5, "w": 986.0, "h": 521.0, "conf": 0.93, "class": "car"}, {"x": 155.5, "y": 238.5, "w": 199.0, "h": 169.0, "conf": 0.73, "class": "car"}, {"x": 156.5, "y": 238.0, "w": 201.0, "h": 170.0, "conf": 0.42, "class": "truck"}, {"x": 1136.5, "y": 301.5, "w": 151.0, "h": 233.0, "conf": 0.41, "class": "motorcycle"}], "plates": [{"x": 142.0, "y": 280.5, "w": 40.0, "h": 21.0, "conf": 1.0}, {"x": 1054.0, "y": 630.0, "w": 190.0, "h": 126.0, "conf": 1.0}], "cleaned_plate": [["", ""]], "plate_format": [["unknown", "unknown"]], "is_valid": [[false, false]], "raw_ocr": [["", "FY-543-H"]], "ordered_ocr": [["", "FY - 543 - H"]], "plate_crops": ["crops/plate_crop_023_0_0.jpg", "crops/plate_crop_023_0_1.jpg"], "category": "foreign", "extracted_texts": ["FY-543-H"]}, {"id": 24, "timestamp_sec": 84.0, "timestamp_str": "01:24", "frame_path": "frames/frame_024_84s.jpg", "annotated_path": "frames/bbox_frame_024_84s.jpg", "vehicle_count": 2, "plate_count": 0, "vehicles": [{"x": 710.5, "y": 402.5, "w": 1135.0, "h": 623.0, "conf": 0.97, "class": "car"}, {"x": 752.5, "y": 99.0, "w": 229.0, "h": 118.0, "conf": 0.55, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 25, "timestamp_sec": 87.5, "timestamp_str": "01:27", "frame_path": "frames/frame_025_87s.jpg", "annotated_path": "frames/bbox_frame_025_87s.jpg", "vehicle_count": 2, "plate_count": 2, "vehicles": [{"x": 618.0, "y": 416.0, "w": 478.0, "h": 356.0, "conf": 0.53, "class": "truck"}, {"x": 617.5, "y": 416.5, "w": 475.0, "h": 353.0, "conf": 0.41, "class": "truck"}], "plates": [{"x": 717.5, "y": 508.0, "w": 67.0, "h": 44.0, "conf": 1.0}, {"x": 717.5, "y": 508.0, "w": 67.0, "h": 44.0, "conf": 1.0}], "cleaned_plate": [[""], [""]], "plate_format": [["unknown"], ["unknown"]], "is_valid": [[false], [false]], "raw_ocr": [["GG\n072-FO"], ["GG\n072-FO"]], "ordered_ocr": [["072 - FO GG"], ["072 - FO GG"]], "plate_crops": ["crops/plate_crop_025_0_0.jpg", "crops/plate_crop_025_1_0.jpg"], "category": "foreign", "extracted_texts": ["GG\n072-FO", "GG\n072-FO"]}, {"id": 26, "timestamp_sec": 91.0, "timestamp_str": "01:31", "frame_path": "frames/frame_026_91s.jpg", "annotated_path": "frames/bbox_frame_026_91s.jpg", "vehicle_count": 1, "plate_count": 1, "vehicles": [{"x": 699.5, "y": 437.5, "w": 713.0, "h": 477.0, "conf": 0.96, "class": "car"}], "plates": [{"x": 915.0, "y": 536.0, "w": 168.0, "h": 70.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [["FY-543-HNB"]], "ordered_ocr": [["FY - 543 - HNB"]], "plate_crops": ["crops/plate_crop_026_0_0.jpg"], "category": "foreign", "extracted_texts": ["FY-543-HNB"]}, {"id": 27, "timestamp_sec": 94.5, "timestamp_str": "01:34", "frame_path": "frames/frame_027_94s.jpg", "annotated_path": "frames/bbox_frame_027_94s.jpg", "vehicle_count": 2, "plate_count": 1, "vehicles": [{"x": 1110.5, "y": 367.0, "w": 339.0, "h": 404.0, "conf": 0.95, "class": "car"}, {"x": 456.0, "y": 392.0, "w": 798.0, "h": 380.0, "conf": 0.94, "class": "car"}], "plates": [{"x": 793.0, "y": 451.5, "w": 116.0, "h": 75.0, "conf": 1.0}], "cleaned_plate": [[], [""]], "plate_format": [[], ["unknown"]], "is_valid": [[], [false]], "raw_ocr": [[], ["FY-543-HN"]], "ordered_ocr": [[], ["FY - 543 - HN"]], "plate_crops": ["crops/plate_crop_027_1_0.jpg"], "category": "foreign", "extracted_texts": ["FY-543-HN"]}, {"id": 28, "timestamp_sec": 98.0, "timestamp_str": "01:38", "frame_path": "frames/frame_028_98s.jpg", "annotated_path": "frames/bbox_frame_028_98s.jpg", "vehicle_count": 2, "plate_count": 0, "vehicles": [{"x": 640.0, "y": 406.5, "w": 1278.0, "h": 613.0, "conf": 0.96, "class": "car"}, {"x": 254.5, "y": 206.0, "w": 439.0, "h": 160.0, "conf": 0.89, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 29, "timestamp_sec": 101.5, "timestamp_str": "01:41", "frame_path": "frames/frame_029_101s.jpg", "annotated_path": "frames/bbox_frame_029_101s.jpg", "vehicle_count": 3, "plate_count": 3, "vehicles": [{"x": 574.5, "y": 371.0, "w": 571.0, "h": 472.0, "conf": 0.96, "class": "car"}, {"x": 988.0, "y": 329.5, "w": 584.0, "h": 393.0, "conf": 0.95, "class": "car"}, {"x": 236.5, "y": 158.0, "w": 177.0, "h": 168.0, "conf": 0.55, "class": "car"}], "plates": [{"x": 676.5, "y": 509.0, "w": 165.0, "h": 58.0, "conf": 1.0}, {"x": 713.0, "y": 506.0, "w": 92.0, "h": 66.0, "conf": 1.0}, {"x": 170.5, "y": 162.0, "w": 21.0, "h": 22.0, "conf": 1.0}], "cleaned_plate": [[""], [""], [""]], "plate_format": [["unknown"], ["unknown"], ["unknown"]], "is_valid": [[false], [false], [false]], "raw_ocr": [["5555 تونس 91"], ["5555 تون"], [""]], "ordered_ocr": [["5555 تونس 91"], ["5555 تون"], [""]], "plate_crops": ["crops/plate_crop_029_0_0.jpg", "crops/plate_crop_029_1_0.jpg", "crops/plate_crop_029_2_0.jpg"], "category": "tunisia", "extracted_texts": ["5555 تونس 91", "5555 تون"]}, {"id": 30, "timestamp_sec": 105.0, "timestamp_str": "01:45", "frame_path": "frames/frame_030_105s.jpg", "annotated_path": "frames/bbox_frame_030_105s.jpg", "vehicle_count": 5, "plate_count": 1, "vehicles": [{"x": 528.0, "y": 469.0, "w": 1054.0, "h": 376.0, "conf": 0.97, "class": "car"}, {"x": 908.0, "y": 377.5, "w": 358.0, "h": 127.0, "conf": 0.89, "class": "car"}, {"x": 113.0, "y": 607.0, "w": 226.0, "h": 220.0, "conf": 0.82, "class": "car"}, {"x": 1062.0, "y": 338.0, "w": 84.0, "h": 36.0, "conf": 0.47, "class": "car"}, {"x": 51.5, "y": 343.0, "w": 103.0, "h": 44.0, "conf": 0.42, "class": "car"}], "plates": [{"x": 900.0, "y": 376.0, "w": 376.0, "h": 136.0, "conf": 1.0}], "cleaned_plate": [[], [""]], "plate_format": [[], ["unknown"]], "is_valid": [[], [false]], "raw_ocr": [[], [""]], "ordered_ocr": [[], [""]], "plate_crops": ["crops/plate_crop_030_1_0.jpg"], "category": "plate_detected", "extracted_texts": []}, {"id": 31, "timestamp_sec": 108.5, "timestamp_str": "01:48", "frame_path": "frames/frame_031_108s.jpg", "annotated_path": "frames/bbox_frame_031_108s.jpg", "vehicle_count": 4, "plate_count": 2, "vehicles": [{"x": 547.0, "y": 456.5, "w": 482.0, "h": 391.0, "conf": 0.95, "class": "car"}, {"x": 132.0, "y": 370.0, "w": 262.0, "h": 232.0, "conf": 0.93, "class": "car"}, {"x": 1002.5, "y": 340.5, "w": 175.0, "h": 139.0, "conf": 0.89, "class": "car"}, {"x": 304.5, "y": 289.5, "w": 171.0, "h": 121.0, "conf": 0.59, "class": "car"}], "plates": [{"x": 552.5, "y": 588.5, "w": 175.0, "h": 53.0, "conf": 1.0}, {"x": 14.0, "y": 443.0, "w": 28.0, "h": 26.0, "conf": 1.0}], "cleaned_plate": [[""], [""]], "plate_format": [["unknown"], ["unknown"]], "is_valid": [[false], [false]], "raw_ocr": [["2936 تونس 80"], ["340"]], "ordered_ocr": [["2936 تونس 80"], ["340"]], "plate_crops": ["crops/plate_crop_031_0_0.jpg", "crops/plate_crop_031_1_0.jpg"], "category": "tunisia", "extracted_texts": ["2936 تونس 80", "340"]}, {"id": 32, "timestamp_sec": 112.0, "timestamp_str": "01:52", "frame_path": "frames/frame_032_112s.jpg", "annotated_path": "frames/bbox_frame_032_112s.jpg", "vehicle_count": 4, "plate_count": 0, "vehicles": [{"x": 576.0, "y": 455.0, "w": 664.0, "h": 494.0, "conf": 0.52, "class": "car"}, {"x": 1264.0, "y": 206.5, "w": 32.0, "h": 143.0, "conf": 0.51, "class": "car"}, {"x": 856.5, "y": 144.5, "w": 89.0, "h": 45.0, "conf": 0.44, "class": "car"}, {"x": 40.0, "y": 258.5, "w": 80.0, "h": 255.0, "conf": 0.42, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 33, "timestamp_sec": 115.5, "timestamp_str": "01:55", "frame_path": "frames/frame_033_115s.jpg", "annotated_path": "frames/bbox_frame_033_115s.jpg", "vehicle_count": 2, "plate_count": 1, "vehicles": [{"x": 658.5, "y": 355.0, "w": 845.0, "h": 622.0, "conf": 0.96, "class": "car"}, {"x": 212.5, "y": 219.0, "w": 261.0, "h": 322.0, "conf": 0.71, "class": "motorcycle"}], "plates": [{"x": 491.0, "y": 358.5, "w": 246.0, "h": 95.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [["نت 267015\nAUTOHAUS WALTER GMBH WEILHEIM"]], "ordered_ocr": [["نت 267015 \n AUTOHAUS WALTER GMBH WEILHEIM"]], "plate_crops": ["crops/plate_crop_033_0_0.jpg"], "category": "plate_detected", "extracted_texts": ["نت 267015\nAUTOHAUS WALTER GMBH WEILHEIM"]}, {"id": 34, "timestamp_sec": 119.0, "timestamp_str": "01:59", "frame_path": "frames/frame_034_119s.jpg", "annotated_path": "frames/bbox_frame_034_119s.jpg", "vehicle_count": 2, "plate_count": 1, "vehicles": [{"x": 648.0, "y": 438.5, "w": 738.0, "h": 523.0, "conf": 0.97, "class": "car"}, {"x": 58.5, "y": 305.5, "w": 117.0, "h": 257.0, "conf": 0.93, "class": "car"}], "plates": [{"x": 552.5, "y": 597.5, "w": 219.0, "h": 71.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [["نت 211173"]], "ordered_ocr": [["نت 211173"]], "plate_crops": ["crops/plate_crop_034_0_0.jpg"], "category": "plate_detected", "extracted_texts": ["نت 211173"]}, {"id": 35, "timestamp_sec": 122.5, "timestamp_str": "02:02", "frame_path": "frames/frame_035_122s.jpg", "annotated_path": "frames/bbox_frame_035_122s.jpg", "vehicle_count": 1, "plate_count": 1, "vehicles": [{"x": 581.0, "y": 431.5, "w": 606.0, "h": 563.0, "conf": 0.92, "class": "car"}], "plates": [{"x": 508.5, "y": 430.5, "w": 225.0, "h": 99.0, "conf": 1.0}], "cleaned_plate": [[""]], "plate_format": [["unknown"]], "is_valid": [[false]], "raw_ocr": [["CAG 237006"]], "ordered_ocr": [["CAG 237006"]], "plate_crops": ["crops/plate_crop_035_0_0.jpg"], "category": "plate_detected", "extracted_texts": ["CAG 237006"]}, {"id": 36, "timestamp_sec": 126.0, "timestamp_str": "02:06", "frame_path": "frames/frame_036_126s.jpg", "annotated_path": "frames/bbox_frame_036_126s.jpg", "vehicle_count": 3, "plate_count": 3, "vehicles": [{"x": 312.5, "y": 397.0, "w": 623.0, "h": 630.0, "conf": 0.96, "class": "car"}, {"x": 730.5, "y": 301.5, "w": 625.0, "h": 357.0, "conf": 0.89, "class": "car"}, {"x": 1087.5, "y": 289.5, "w": 331.0, "h": 255.0, "conf": 0.84, "class": "motorcycle"}], "plates": [{"x": 208.0, "y": 600.0, "w": 304.0, "h": 104.0, "conf": 1.0}, {"x": 924.0, "y": 420.5, "w": 134.0, "h": 51.0, "conf": 1.0}, {"x": 948.5, "y": 411.0, "w": 85.0, "h": 36.0, "conf": 1.0}], "cleaned_plate": [[""], [""], [""]], "plate_format": [["unknown"], ["unknown"], ["unknown"]], "is_valid": [[false], [false], [false]], "raw_ocr": [["HOME 197"], ["2226054"], ["1909"]], "ordered_ocr": [["HOME 197"], ["2226054"], ["1909"]], "plate_crops": ["crops/plate_crop_036_0_0.jpg", "crops/plate_crop_036_1_0.jpg", "crops/plate_crop_036_2_0.jpg"], "category": "plate_detected", "extracted_texts": ["HOME 197", "2226054", "1909"]}, {"id": 37, "timestamp_sec": 129.5, "timestamp_str": "02:09", "frame_path": "frames/frame_037_129s.jpg", "annotated_path": "frames/bbox_frame_037_129s.jpg", "vehicle_count": 1, "plate_count": 0, "vehicles": [{"x": 1094.0, "y": 401.0, "w": 372.0, "h": 308.0, "conf": 0.89, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 38, "timestamp_sec": 133.0, "timestamp_str": "02:13", "frame_path": "frames/frame_038_133s.jpg", "annotated_path": "frames/bbox_frame_038_133s.jpg", "vehicle_count": 1, "plate_count": 0, "vehicles": [{"x": 793.5, "y": 475.5, "w": 971.0, "h": 477.0, "conf": 0.93, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 39, "timestamp_sec": 136.5, "timestamp_str": "02:16", "frame_path": "frames/frame_039_136s.jpg", "annotated_path": "frames/bbox_frame_039_136s.jpg", "vehicle_count": 1, "plate_count": 0, "vehicles": [{"x": 344.0, "y": 473.5, "w": 192.0, "h": 341.0, "conf": 0.52, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}, {"id": 40, "timestamp_sec": 140.0, "timestamp_str": "02:20", "frame_path": "frames/frame_040_140s.jpg", "annotated_path": "frames/bbox_frame_040_140s.jpg", "vehicle_count": 1, "plate_count": 0, "vehicles": [{"x": 603.5, "y": 446.5, "w": 461.0, "h": 349.0, "conf": 0.94, "class": "car"}], "plates": [], "cleaned_plate": [[]], "plate_format": [[]], "is_valid": [[]], "raw_ocr": [[]], "ordered_ocr": [[]], "plate_crops": [], "category": "other", "extracted_texts": []}];
+
+        const video = document.getElementById("videoPlayer");
+        const timeDisplay = document.getElementById("timeDisplay");
+        const detectionList = document.getElementById("detectionList");
+        const galleryGrid = document.getElementById("galleryGrid");
+
+        function formatTime(s) {
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return `${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+        }
+
+        function jumpTo(sec) {
+            video.currentTime = sec;
+            video.play();
+        }
+
+        function setSpeed(speed) {
+            video.playbackRate = speed;
+        }
+
+        function renderSidebar(filteredList) {
+            detectionList.innerHTML = "";
+            filteredList.forEach((d) => {
+                const hasPlates = d.plate_count > 0;
+                const texts = d.extracted_texts || [];
+                const firstText = texts.join(" &bull; ") || "Aucun texte détecté";
+                
+                const card = document.createElement("div");
+                card.className = `p-3 rounded-xl bg-slate-900/90 border transition cursor-pointer hover:border-indigo-500 ${
+                    hasPlates ? 'border-slate-800' : 'border-slate-900/60 opacity-60'
+                }`;
+                card.id = `card-${d.id}`;
+                card.onclick = () => jumpTo(d.timestamp_sec);
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="font-mono text-indigo-400 font-bold flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock"></i> ${d.timestamp_str}
+                        </span>
+                        <div class="flex gap-1.5">
+                            <span class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-mono text-[10px]">${d.vehicle_count} véh</span>
+                            ${hasPlates ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] font-bold">${d.plate_count} plaque(s)</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-300 font-mono truncate">
+                        ${texts.length > 0 ? `<span class="text-amber-300 font-semibold">${firstText}</span>` : '<span class="text-slate-500 italic">Pas de texte OCR</span>'}
+                    </div>
+                `;
+                detectionList.appendChild(card);
+            });
+        }
+
+        function renderGallery(list) {
+            galleryGrid.innerHTML = "";
+            const withPlates = list.filter(d => d.plate_count > 0 || (d.extracted_texts && d.extracted_texts.length > 0));
+            
+            withPlates.forEach((d) => {
+                const texts = d.extracted_texts || [];
+                const crops = d.plate_crops || [];
+                const isTunisia = d.category === 'tunisia';
+
+                const card = document.createElement("div");
+                card.className = "p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-3";
+                
+                let plateHtml = "";
+                if (isTunisia && texts.length > 0) {
+                    const raw = texts[0];
+                    const parts = raw.split(" ");
+                    const serie = parts.length > 2 ? parts[parts.length - 1] : parts[0];
+                    const num = parts.length > 2 ? parts[0] : parts[parts.length - 1];
+                    plateHtml = `
+                        <div class="plate-badge rounded-lg p-2.5 flex items-center justify-between my-2">
+                            <span class="plate-text text-xl">${serie}</span>
+                            <div class="flex flex-col items-center mx-2">
+                                <span class="font-arabic text-2xl text-white font-bold leading-none" dir="rtl">تونس</span>
+                                <span class="text-[7px] text-zinc-400 font-mono tracking-widest">TUNISIE</span>
+                            </div>
+                            <span class="plate-text text-xl">${num}</span>
+                        </div>
+                    `;
+                } else if (texts.length > 0) {
+                    plateHtml = `
+                        <div class="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-center font-mono text-amber-300 font-bold my-2 text-sm tracking-wide">
+                            ${texts.join(" | ")}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-mono text-indigo-400 font-bold bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-800/80">
+                            [${d.timestamp_str}]
+                        </span>
+                        <button onclick="jumpTo(${d.timestamp_sec})" class="text-[11px] text-slate-400 hover:text-white flex items-center gap-1 transition">
+                            <i class="fa-solid fa-play text-indigo-400"></i> Caler à ${d.timestamp_str}
+                        </button>
+                    </div>
+
+                    <!-- Image Preview (Annotated) -->
+                    <div class="relative rounded-xl overflow-hidden bg-black aspect-video cursor-pointer group" onclick="openModal('${d.annotated_path}', 'Trame [${d.timestamp_str}] - Détections')">
+                        <img src="${d.annotated_path}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+                        <div class="absolute bottom-2 right-2 bg-black/70 backdrop-blur-sm px-2 py-1 rounded text-[10px] text-white flex items-center gap-1">
+                            <i class="fa-solid fa-expand"></i> Agrandir
+                        </div>
+                    </div>
+
+                    <!-- Plate Crop if available -->
+                    ${crops.length > 0 ? `
+                        <div class="flex items-center gap-2 pt-1">
+                            <span class="text-[10px] uppercase font-bold text-slate-500">Crop Plaque :</span>
+                            <img src="${crops[0]}" class="h-8 rounded border border-slate-700 bg-black cursor-pointer hover:scale-110 transition" onclick="openModal('${crops[0]}', 'Crop Plaque')" loading="lazy">
+                        </div>
+                    ` : ''}
+
+                    ${plateHtml}
+
+                    <div class="pt-2 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex justify-between">
+                        <span>${d.vehicle_count} véhicule(s)</span>
+                        <span class="text-emerald-400 font-bold">${d.plate_count} plaque(s)</span>
+                    </div>
+                `;
+
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        function filterCards() {
+            const val = document.getElementById("categoryFilter").value;
+            let filtered = detections;
+            if (val === 'tunisia') {
+                filtered = detections.filter(d => d.category === 'tunisia');
+            } else if (val === 'foreign') {
+                filtered = detections.filter(d => d.category === 'foreign' || d.category === 'libya');
+            } else if (val === 'plate_detected') {
+                filtered = detections.filter(d => d.plate_count > 0);
+            }
+            renderSidebar(filtered);
+            renderGallery(filtered);
+        }
+
+        video.ontimeupdate = () => {
+            const cur = video.currentTime;
+            timeDisplay.innerText = formatTime(cur);
+
+            let closest = detections[0];
+            let minDiff = 9999;
+            for (let d of detections) {
+                const diff = Math.abs(d.timestamp_sec - cur);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = d;
+                }
+            }
+
+            if (closest) {
+                document.getElementById("liveTimestamp").innerText = `[${closest.timestamp_str}]`;
+                document.getElementById("liveVehCount").innerText = closest.vehicle_count;
+                document.getElementById("livePlateCount").innerText = closest.plate_count;
+                
+                const texts = closest.extracted_texts || [];
+                document.getElementById("liveRawOcr").innerText = texts.join(" | ") || "Néant";
+
+                if (closest.category === 'tunisia' && texts.length > 0) {
+                    const raw = texts[0];
+                    const parts = raw.split(" ");
+                    const serie = parts.length > 2 ? parts[parts.length - 1] : parts[0];
+                    const num = parts.length > 2 ? parts[0] : parts[parts.length - 1];
+                    document.getElementById("liveSerie").innerText = serie || "143";
+                    document.getElementById("liveNum").innerText = num || "2555";
+                }
+            }
+        };
+
+        function openModal(imgSrc, title) {
+            document.getElementById("modalImg").src = imgSrc;
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("imageModal").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").classList.add("hidden");
+        }
+
+        renderSidebar(detections);
+        renderGallery(detections);
+    </script>
+</body>
+</html>

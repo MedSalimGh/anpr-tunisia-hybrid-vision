@@ -1,0 +1,283 @@
+{
+  "output_video": "C:\\Users\\wiki\\OneDrive\\Desktop\\Computer Vision Project\\arch2_outputs\\arch2_minute2_1m00_2m00.mp4",
+  "start_sec": 60.0,
+  "duration_sec": 60.0,
+  "frame_stride": 2,
+  "output_fps": 30.0,
+  "frames_processed": 1800,
+  "empty_vehicle_frames": 67,
+  "total_vehicles_detected": 4651,
+  "total_plates_detected": 1330,
+  "duplicates_suppressed_pre_ocr": 393,
+  "ocr_calls": 301,
+  "unique_plate_tracks": 44,
+  "plate_tracks": [
+    {
+      "track_id": 1,
+      "best_text": "J6867",
+      "stability": 0.42,
+      "frames_seen": 13
+    },
+    {
+      "track_id": 2,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 3,
+      "best_text": "264716 5",
+      "stability": 1.0,
+      "frames_seen": 2
+    },
+    {
+      "track_id": 4,
+      "best_text": "264716 نات",
+      "stability": 0.584,
+      "frames_seen": 8
+    },
+    {
+      "track_id": 5,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 4
+    },
+    {
+      "track_id": 6,
+      "best_text": "2100",
+      "stability": 0.566,
+      "frames_seen": 2
+    },
+    {
+      "track_id": 7,
+      "best_text": "264716 ن ت",
+      "stability": 1.0,
+      "frames_seen": 10
+    },
+    {
+      "track_id": 8,
+      "best_text": "264716 ن ت",
+      "stability": 0.922,
+      "frames_seen": 112
+    },
+    {
+      "track_id": 9,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 12
+    },
+    {
+      "track_id": 10,
+      "best_text": "143 ون 2555",
+      "stability": 0.163,
+      "frames_seen": 256
+    },
+    {
+      "track_id": 11,
+      "best_text": "1 اام ume",
+      "stability": 1.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 12,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 4
+    },
+    {
+      "track_id": 13,
+      "best_text": "2647 1 6",
+      "stability": 0.355,
+      "frames_seen": 30
+    },
+    {
+      "track_id": 14,
+      "best_text": "1 1067",
+      "stability": 1.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 15,
+      "best_text": "22 ا 0087",
+      "stability": 1.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 16,
+      "best_text": "14305255",
+      "stability": 0.231,
+      "frames_seen": 20
+    },
+    {
+      "track_id": 17,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 18,
+      "best_text": "1AR",
+      "stability": 1.0,
+      "frames_seen": 11
+    },
+    {
+      "track_id": 19,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 20,
+      "best_text": "y س H",
+      "stability": 1.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 21,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 3
+    },
+    {
+      "track_id": 22,
+      "best_text": "FY-543 HN",
+      "stability": 0.172,
+      "frames_seen": 34
+    },
+    {
+      "track_id": 23,
+      "best_text": "F 5/3-H NB",
+      "stability": 0.753,
+      "frames_seen": 6
+    },
+    {
+      "track_id": 24,
+      "best_text": "FY-543 HN",
+      "stability": 0.176,
+      "frames_seen": 32
+    },
+    {
+      "track_id": 25,
+      "best_text": "AF 43 NB",
+      "stability": 1.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 26,
+      "best_text": "FY-543 HNS",
+      "stability": 0.131,
+      "frames_seen": 52
+    },
+    {
+      "track_id": 27,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 8
+    },
+    {
+      "track_id": 28,
+      "best_text": "ell.s po ts",
+      "stability": 0.531,
+      "frames_seen": 7
+    },
+    {
+      "track_id": 29,
+      "best_text": "BFY-543-HN",
+      "stability": 0.241,
+      "frames_seen": 25
+    },
+    {
+      "track_id": 30,
+      "best_text": "072-٥ ٥٥",
+      "stability": 1.0,
+      "frames_seen": 3
+    },
+    {
+      "track_id": 31,
+      "best_text": "072-F0 GG",
+      "stability": 0.308,
+      "frames_seen": 33
+    },
+    {
+      "track_id": 32,
+      "best_text": "BFY. 5 3-HNG",
+      "stability": 0.073,
+      "frames_seen": 165
+    },
+    {
+      "track_id": 33,
+      "best_text": "BFY-53",
+      "stability": 0.104,
+      "frames_seen": 64
+    },
+    {
+      "track_id": 34,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 35,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 2
+    },
+    {
+      "track_id": 36,
+      "best_text": "تونس 1 5555",
+      "stability": 0.505,
+      "frames_seen": 76
+    },
+    {
+      "track_id": 37,
+      "best_text": "80 تونس 2936",
+      "stability": 0.816,
+      "frames_seen": 56
+    },
+    {
+      "track_id": 38,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 2
+    },
+    {
+      "track_id": 39,
+      "best_text": "2340",
+      "stability": 1.0,
+      "frames_seen": 2
+    },
+    {
+      "track_id": 40,
+      "best_text": "80 تونس 2936",
+      "stability": 0.702,
+      "frames_seen": 19
+    },
+    {
+      "track_id": 41,
+      "best_text": "80 تونس 2936",
+      "stability": 0.677,
+      "frames_seen": 73
+    },
+    {
+      "track_id": 42,
+      "best_text": "",
+      "stability": 0.0,
+      "frames_seen": 1
+    },
+    {
+      "track_id": 43,
+      "best_text": "267015 ن ت",
+      "stability": 0.978,
+      "frames_seen": 104
+    },
+    {
+      "track_id": 44,
+      "best_text": "211173 ن ت",
+      "stability": 0.989,
+      "frames_seen": 70
+    }
+  ],
+  "elapsed_sec": 738.04,
+  "fps": 2.44,
+  "device_used": "cpu"
+}

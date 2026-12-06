@@ -1,0 +1,4188 @@
+[
+  {
+    "id": 0,
+    "timestamp_sec": 0.0,
+    "timestamp_str": "00:00",
+    "frame_path": "frames/frame_000_0s.jpg",
+    "annotated_path": "frames/bbox_frame_000_0s.jpg",
+    "vehicle_count": 12,
+    "plate_count": 7,
+    "vehicles": [
+      {
+        "x": 1152.0,
+        "y": 471.5,
+        "w": 256.0,
+        "h": 255.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 506.5,
+        "y": 518.5,
+        "w": 833.0,
+        "h": 391.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 931.0,
+        "y": 443.0,
+        "w": 216.0,
+        "h": 166.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 31.5,
+        "y": 564.0,
+        "w": 63.0,
+        "h": 280.0,
+        "conf": 0.84,
+        "class": "car"
+      },
+      {
+        "x": 1089.0,
+        "y": 363.0,
+        "w": 76.0,
+        "h": 50.0,
+        "conf": 0.84,
+        "class": "car"
+      },
+      {
+        "x": 214.5,
+        "y": 507.5,
+        "w": 349.0,
+        "h": 277.0,
+        "conf": 0.83,
+        "class": "car"
+      },
+      {
+        "x": 1029.0,
+        "y": 365.0,
+        "w": 62.0,
+        "h": 40.0,
+        "conf": 0.81,
+        "class": "car"
+      },
+      {
+        "x": 233.0,
+        "y": 398.5,
+        "w": 370.0,
+        "h": 141.0,
+        "conf": 0.73,
+        "class": "car"
+      },
+      {
+        "x": 971.0,
+        "y": 416.0,
+        "w": 216.0,
+        "h": 108.0,
+        "conf": 0.71,
+        "class": "car"
+      },
+      {
+        "x": 588.5,
+        "y": 76.5,
+        "w": 195.0,
+        "h": 43.0,
+        "conf": 0.67,
+        "class": "car"
+      },
+      {
+        "x": 1161.5,
+        "y": 36.5,
+        "w": 163.0,
+        "h": 35.0,
+        "conf": 0.45,
+        "class": "car"
+      },
+      {
+        "x": 481.0,
+        "y": 349.5,
+        "w": 178.0,
+        "h": 41.0,
+        "conf": 0.41,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 1171.5,
+        "y": 534.5,
+        "w": 101.0,
+        "h": 31.0,
+        "conf": 1.0
+      },
+      {
+        "x": 256.5,
+        "y": 664.5,
+        "w": 131.0,
+        "h": 45.0,
+        "conf": 1.0
+      },
+      {
+        "x": 996.0,
+        "y": 473.5,
+        "w": 44.0,
+        "h": 21.0,
+        "conf": 1.0
+      },
+      {
+        "x": 74.0,
+        "y": 577.0,
+        "w": 40.0,
+        "h": 24.0,
+        "conf": 1.0
+      },
+      {
+        "x": 257.0,
+        "y": 649.5,
+        "w": 132.0,
+        "h": 19.0,
+        "conf": 1.0
+      },
+      {
+        "x": 239.0,
+        "y": 397.0,
+        "w": 392.0,
+        "h": 152.0,
+        "conf": 1.0
+      },
+      {
+        "x": 996.5,
+        "y": 469.5,
+        "w": 47.0,
+        "h": 11.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [],
+      [],
+      [
+        "",
+        ""
+      ],
+      [],
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ],
+      [],
+      [],
+      [
+        "unknown",
+        "unknown"
+      ],
+      [],
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [],
+      [],
+      [
+        false,
+        false
+      ],
+      [],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "ليبيا 600 463"
+      ],
+      [
+        "989 تونس 231 ."
+      ],
+      [
+        "2299549"
+      ],
+      [],
+      [],
+      [
+        "6926",
+        "994 2000"
+      ],
+      [],
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "ليبيا 600 463"
+      ],
+      [
+        "989 تونس 231 ."
+      ],
+      [
+        "2299549"
+      ],
+      [],
+      [],
+      [
+        "6926",
+        "994 2000"
+      ],
+      [],
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_000_0_0.jpg",
+      "crops/plate_crop_000_1_0.jpg",
+      "crops/plate_crop_000_2_0.jpg",
+      "crops/plate_crop_000_5_0.jpg",
+      "crops/plate_crop_000_5_1.jpg",
+      "crops/plate_crop_000_7_0.jpg",
+      "crops/plate_crop_000_8_0.jpg"
+    ]
+  },
+  {
+    "id": 1,
+    "timestamp_sec": 3.5,
+    "timestamp_str": "00:03",
+    "frame_path": "frames/frame_001_3s.jpg",
+    "annotated_path": "frames/bbox_frame_001_3s.jpg",
+    "vehicle_count": 5,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 1210.0,
+        "y": 248.5,
+        "w": 140.0,
+        "h": 175.0,
+        "conf": 0.89,
+        "class": "car"
+      },
+      {
+        "x": 71.0,
+        "y": 341.5,
+        "w": 140.0,
+        "h": 267.0,
+        "conf": 0.68,
+        "class": "car"
+      },
+      {
+        "x": 1167.5,
+        "y": 363.0,
+        "w": 59.0,
+        "h": 234.0,
+        "conf": 0.6,
+        "class": "car"
+      },
+      {
+        "x": 204.0,
+        "y": 213.0,
+        "w": 388.0,
+        "h": 140.0,
+        "conf": 0.57,
+        "class": "car"
+      },
+      {
+        "x": 12.5,
+        "y": 395.5,
+        "w": 25.0,
+        "h": 209.0,
+        "conf": 0.56,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 39.5,
+        "y": 393.5,
+        "w": 39.0,
+        "h": 35.0,
+        "conf": 1.0
+      },
+      {
+        "x": 212.0,
+        "y": 214.5,
+        "w": 410.0,
+        "h": 151.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [
+        ""
+      ],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [
+        "unknown"
+      ],
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [
+        false
+      ],
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [
+        "6926"
+      ],
+      [],
+      [
+        "Yo, c'e"
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [
+        "6926"
+      ],
+      [],
+      [
+        "Yo , c'e"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_001_1_0.jpg",
+      "crops/plate_crop_001_3_0.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "timestamp_sec": 7.0,
+    "timestamp_str": "00:07",
+    "frame_path": "frames/frame_002_7s.jpg",
+    "annotated_path": "frames/bbox_frame_002_7s.jpg",
+    "vehicle_count": 4,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 823.0,
+        "y": 455.5,
+        "w": 912.0,
+        "h": 521.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 298.0,
+        "y": 355.5,
+        "w": 578.0,
+        "h": 263.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 255.0,
+        "y": 507.0,
+        "w": 508.0,
+        "h": 414.0,
+        "conf": 0.93,
+        "class": "car"
+      },
+      {
+        "x": 717.0,
+        "y": 284.5,
+        "w": 282.0,
+        "h": 141.0,
+        "conf": 0.88,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 509.5,
+        "y": 584.0,
+        "w": 153.0,
+        "h": 68.0,
+        "conf": 1.0
+      },
+      {
+        "x": 484.0,
+        "y": 583.5,
+        "w": 100.0,
+        "h": 69.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "ليبيا 600 63 140"
+      ],
+      [],
+      [
+        "4-63 600"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "ليبيا 600 63 140"
+      ],
+      [],
+      [
+        "4-63 600"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_002_0_0.jpg",
+      "crops/plate_crop_002_2_0.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "timestamp_sec": 10.5,
+    "timestamp_str": "00:10",
+    "frame_path": "frames/frame_003_10s.jpg",
+    "annotated_path": "frames/bbox_frame_003_10s.jpg",
+    "vehicle_count": 13,
+    "plate_count": 3,
+    "vehicles": [
+      {
+        "x": 676.0,
+        "y": 343.0,
+        "w": 220.0,
+        "h": 138.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 1045.0,
+        "y": 333.5,
+        "w": 258.0,
+        "h": 133.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 230.5,
+        "y": 451.0,
+        "w": 461.0,
+        "h": 320.0,
+        "conf": 0.93,
+        "class": "car"
+      },
+      {
+        "x": 840.0,
+        "y": 314.5,
+        "w": 158.0,
+        "h": 117.0,
+        "conf": 0.92,
+        "class": "car"
+      },
+      {
+        "x": 1246.5,
+        "y": 361.0,
+        "w": 67.0,
+        "h": 150.0,
+        "conf": 0.87,
+        "class": "car"
+      },
+      {
+        "x": 507.5,
+        "y": 312.5,
+        "w": 81.0,
+        "h": 75.0,
+        "conf": 0.74,
+        "class": "motorcycle"
+      },
+      {
+        "x": 429.0,
+        "y": 300.0,
+        "w": 58.0,
+        "h": 30.0,
+        "conf": 0.69,
+        "class": "car"
+      },
+      {
+        "x": 301.0,
+        "y": 123.5,
+        "w": 72.0,
+        "h": 19.0,
+        "conf": 0.64,
+        "class": "car"
+      },
+      {
+        "x": 369.5,
+        "y": 300.5,
+        "w": 65.0,
+        "h": 27.0,
+        "conf": 0.62,
+        "class": "car"
+      },
+      {
+        "x": 296.5,
+        "y": 305.0,
+        "w": 59.0,
+        "h": 22.0,
+        "conf": 0.59,
+        "class": "car"
+      },
+      {
+        "x": 1170.0,
+        "y": 299.5,
+        "w": 18.0,
+        "h": 57.0,
+        "conf": 0.49,
+        "class": "car"
+      },
+      {
+        "x": 547.0,
+        "y": 306.5,
+        "w": 42.0,
+        "h": 69.0,
+        "conf": 0.45,
+        "class": "motorcycle"
+      },
+      {
+        "x": 260.0,
+        "y": 304.5,
+        "w": 36.0,
+        "h": 19.0,
+        "conf": 0.45,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 627.5,
+        "y": 371.5,
+        "w": 51.0,
+        "h": 15.0,
+        "conf": 1.0
+      },
+      {
+        "x": 1117.5,
+        "y": 365.0,
+        "w": 53.0,
+        "h": 16.0,
+        "conf": 1.0
+      },
+      {
+        "x": 422.0,
+        "y": 464.5,
+        "w": 36.0,
+        "h": 41.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "8507-181"
+      ],
+      [
+        "19166-6972"
+      ],
+      [
+        ""
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "8507-181"
+      ],
+      [
+        "19166-6972"
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_003_0_0.jpg",
+      "crops/plate_crop_003_1_0.jpg",
+      "crops/plate_crop_003_2_0.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "timestamp_sec": 14.0,
+    "timestamp_str": "00:14",
+    "frame_path": "frames/frame_004_14s.jpg",
+    "annotated_path": "frames/bbox_frame_004_14s.jpg",
+    "vehicle_count": 7,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 877.5,
+        "y": 466.5,
+        "w": 803.0,
+        "h": 497.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 435.5,
+        "y": 329.5,
+        "w": 215.0,
+        "h": 161.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 785.5,
+        "y": 279.0,
+        "w": 163.0,
+        "h": 66.0,
+        "conf": 0.84,
+        "class": "car"
+      },
+      {
+        "x": 286.0,
+        "y": 291.5,
+        "w": 98.0,
+        "h": 83.0,
+        "conf": 0.82,
+        "class": "motorcycle"
+      },
+      {
+        "x": 43.5,
+        "y": 286.0,
+        "w": 79.0,
+        "h": 26.0,
+        "conf": 0.68,
+        "class": "car"
+      },
+      {
+        "x": 244.5,
+        "y": 274.5,
+        "w": 47.0,
+        "h": 43.0,
+        "conf": 0.47,
+        "class": "car"
+      },
+      {
+        "x": 334.0,
+        "y": 284.5,
+        "w": 46.0,
+        "h": 71.0,
+        "conf": 0.45,
+        "class": "motorcycle"
+      }
+    ],
+    "plates": [
+      {
+        "x": 411.0,
+        "y": 362.5,
+        "w": 66.0,
+        "h": 21.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [
+        "4038 ، ارنست 181"
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [
+        "4038 ، ارنست 181"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_004_1_0.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "timestamp_sec": 17.5,
+    "timestamp_str": "00:17",
+    "frame_path": "frames/frame_005_17s.jpg",
+    "annotated_path": "frames/bbox_frame_005_17s.jpg",
+    "vehicle_count": 6,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 390.5,
+        "y": 457.5,
+        "w": 777.0,
+        "h": 511.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 776.0,
+        "y": 257.0,
+        "w": 256.0,
+        "h": 126.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 1080.5,
+        "y": 282.5,
+        "w": 399.0,
+        "h": 207.0,
+        "conf": 0.92,
+        "class": "car"
+      },
+      {
+        "x": 438.5,
+        "y": 254.5,
+        "w": 379.0,
+        "h": 95.0,
+        "conf": 0.91,
+        "class": "car"
+      },
+      {
+        "x": 1025.5,
+        "y": 203.5,
+        "w": 155.0,
+        "h": 47.0,
+        "conf": 0.79,
+        "class": "car"
+      },
+      {
+        "x": 1189.0,
+        "y": 197.0,
+        "w": 182.0,
+        "h": 60.0,
+        "conf": 0.66,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 685.0,
+        "y": 254.0,
+        "w": 32.0,
+        "h": 18.0,
+        "conf": 1.0
+      },
+      {
+        "x": 961.0,
+        "y": 299.5,
+        "w": 66.0,
+        "h": 23.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        ""
+      ],
+      [],
+      [
+        "CT 630HC"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        ""
+      ],
+      [],
+      [
+        "CT 630HC"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_005_0_0.jpg",
+      "crops/plate_crop_005_2_0.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "timestamp_sec": 21.0,
+    "timestamp_str": "00:21",
+    "frame_path": "frames/frame_006_21s.jpg",
+    "annotated_path": "frames/bbox_frame_006_21s.jpg",
+    "vehicle_count": 9,
+    "plate_count": 3,
+    "vehicles": [
+      {
+        "x": 648.0,
+        "y": 361.0,
+        "w": 536.0,
+        "h": 234.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 182.5,
+        "y": 359.5,
+        "w": 363.0,
+        "h": 271.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 1174.0,
+        "y": 379.0,
+        "w": 212.0,
+        "h": 340.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 793.5,
+        "y": 269.5,
+        "w": 133.0,
+        "h": 49.0,
+        "conf": 0.88,
+        "class": "car"
+      },
+      {
+        "x": 322.5,
+        "y": 321.5,
+        "w": 159.0,
+        "h": 125.0,
+        "conf": 0.85,
+        "class": "car"
+      },
+      {
+        "x": 991.0,
+        "y": 277.0,
+        "w": 86.0,
+        "h": 64.0,
+        "conf": 0.8,
+        "class": "motorcycle"
+      },
+      {
+        "x": 419.0,
+        "y": 278.0,
+        "w": 116.0,
+        "h": 56.0,
+        "conf": 0.7,
+        "class": "car"
+      },
+      {
+        "x": 301.5,
+        "y": 87.5,
+        "w": 115.0,
+        "h": 17.0,
+        "conf": 0.68,
+        "class": "car"
+      },
+      {
+        "x": 404.0,
+        "y": 252.0,
+        "w": 246.0,
+        "h": 58.0,
+        "conf": 0.54,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 261.5,
+        "y": 411.5,
+        "w": 81.0,
+        "h": 33.0,
+        "conf": 1.0
+      },
+      {
+        "x": 790.5,
+        "y": 269.0,
+        "w": 139.0,
+        "h": 52.0,
+        "conf": 1.0
+      },
+      {
+        "x": 397.5,
+        "y": 251.5,
+        "w": 257.0,
+        "h": 61.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [
+        ""
+      ],
+      [],
+      [
+        ""
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [
+        "unknown"
+      ],
+      [],
+      [
+        "unknown"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [
+        false
+      ],
+      [],
+      [
+        false
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [
+        "HH NZ 269"
+      ],
+      [],
+      [
+        ""
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        ""
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [
+        "HH NZ 269"
+      ],
+      [],
+      [
+        ""
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_006_1_0.jpg",
+      "crops/plate_crop_006_3_0.jpg",
+      "crops/plate_crop_006_8_0.jpg"
+    ]
+  },
+  {
+    "id": 7,
+    "timestamp_sec": 24.5,
+    "timestamp_str": "00:24",
+    "frame_path": "frames/frame_007_24s.jpg",
+    "annotated_path": "frames/bbox_frame_007_24s.jpg",
+    "vehicle_count": 7,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 641.0,
+        "y": 452.5,
+        "w": 1278.0,
+        "h": 523.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 1243.5,
+        "y": 324.0,
+        "w": 73.0,
+        "h": 190.0,
+        "conf": 0.91,
+        "class": "car"
+      },
+      {
+        "x": 850.5,
+        "y": 245.0,
+        "w": 135.0,
+        "h": 98.0,
+        "conf": 0.87,
+        "class": "car"
+      },
+      {
+        "x": 120.5,
+        "y": 275.0,
+        "w": 241.0,
+        "h": 140.0,
+        "conf": 0.85,
+        "class": "car"
+      },
+      {
+        "x": 920.0,
+        "y": 258.0,
+        "w": 164.0,
+        "h": 132.0,
+        "conf": 0.79,
+        "class": "motorcycle"
+      },
+      {
+        "x": 202.5,
+        "y": 183.0,
+        "w": 403.0,
+        "h": 70.0,
+        "conf": 0.6,
+        "class": "car"
+      },
+      {
+        "x": 1007.5,
+        "y": 249.0,
+        "w": 95.0,
+        "h": 122.0,
+        "conf": 0.45,
+        "class": "motorcycle"
+      }
+    ],
+    "plates": [
+      {
+        "x": 904.0,
+        "y": 260.0,
+        "w": 40.0,
+        "h": 42.0,
+        "conf": 1.0
+      },
+      {
+        "x": 209.0,
+        "y": 181.5,
+        "w": 412.0,
+        "h": 73.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [],
+      [
+        ""
+      ],
+      [],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [],
+      [
+        "unknown"
+      ],
+      [],
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [],
+      [
+        false
+      ],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [],
+      [
+        ""
+      ],
+      [],
+      [],
+      [
+        "83542"
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [],
+      [
+        ""
+      ],
+      [],
+      [],
+      [
+        "83542"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_007_2_0.jpg",
+      "crops/plate_crop_007_5_0.jpg"
+    ]
+  },
+  {
+    "id": 8,
+    "timestamp_sec": 28.0,
+    "timestamp_str": "00:28",
+    "frame_path": "frames/frame_008_28s.jpg",
+    "annotated_path": "frames/bbox_frame_008_28s.jpg",
+    "vehicle_count": 6,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 667.5,
+        "y": 490.0,
+        "w": 1217.0,
+        "h": 450.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 118.5,
+        "y": 373.0,
+        "w": 237.0,
+        "h": 170.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 1028.0,
+        "y": 359.5,
+        "w": 402.0,
+        "h": 143.0,
+        "conf": 0.73,
+        "class": "car"
+      },
+      {
+        "x": 52.5,
+        "y": 279.0,
+        "w": 105.0,
+        "h": 28.0,
+        "conf": 0.65,
+        "class": "car"
+      },
+      {
+        "x": 834.5,
+        "y": 332.5,
+        "w": 307.0,
+        "h": 95.0,
+        "conf": 0.65,
+        "class": "car"
+      },
+      {
+        "x": 447.5,
+        "y": 179.0,
+        "w": 65.0,
+        "h": 20.0,
+        "conf": 0.44,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 9,
+    "timestamp_sec": 31.5,
+    "timestamp_str": "00:31",
+    "frame_path": "frames/frame_009_31s.jpg",
+    "annotated_path": "frames/bbox_frame_009_31s.jpg",
+    "vehicle_count": 12,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 82.0,
+        "y": 488.5,
+        "w": 164.0,
+        "h": 451.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 100.5,
+        "y": 355.5,
+        "w": 199.0,
+        "h": 219.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 645.5,
+        "y": 347.0,
+        "w": 419.0,
+        "h": 244.0,
+        "conf": 0.92,
+        "class": "car"
+      },
+      {
+        "x": 409.5,
+        "y": 298.5,
+        "w": 105.0,
+        "h": 113.0,
+        "conf": 0.87,
+        "class": "car"
+      },
+      {
+        "x": 844.0,
+        "y": 521.0,
+        "w": 436.0,
+        "h": 386.0,
+        "conf": 0.87,
+        "class": "motorcycle"
+      },
+      {
+        "x": 182.5,
+        "y": 319.5,
+        "w": 93.0,
+        "h": 129.0,
+        "conf": 0.83,
+        "class": "car"
+      },
+      {
+        "x": 482.0,
+        "y": 277.0,
+        "w": 74.0,
+        "h": 52.0,
+        "conf": 0.8,
+        "class": "car"
+      },
+      {
+        "x": 311.5,
+        "y": 399.0,
+        "w": 125.0,
+        "h": 214.0,
+        "conf": 0.78,
+        "class": "motorcycle"
+      },
+      {
+        "x": 956.5,
+        "y": 285.5,
+        "w": 169.0,
+        "h": 117.0,
+        "conf": 0.77,
+        "class": "car"
+      },
+      {
+        "x": 203.5,
+        "y": 285.5,
+        "w": 79.0,
+        "h": 73.0,
+        "conf": 0.75,
+        "class": "car"
+      },
+      {
+        "x": 442.5,
+        "y": 264.0,
+        "w": 29.0,
+        "h": 20.0,
+        "conf": 0.49,
+        "class": "car"
+      },
+      {
+        "x": 221.5,
+        "y": 273.5,
+        "w": 57.0,
+        "h": 53.0,
+        "conf": 0.4,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 839.0,
+        "y": 505.0,
+        "w": 138.0,
+        "h": 54.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [],
+      [],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "1000"
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "1000"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_009_4_0.jpg"
+    ]
+  },
+  {
+    "id": 10,
+    "timestamp_sec": 35.0,
+    "timestamp_str": "00:35",
+    "frame_path": "frames/frame_010_35s.jpg",
+    "annotated_path": "frames/bbox_frame_010_35s.jpg",
+    "vehicle_count": 12,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 969.0,
+        "y": 477.5,
+        "w": 338.0,
+        "h": 307.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 145.5,
+        "y": 554.5,
+        "w": 291.0,
+        "h": 323.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 178.0,
+        "y": 537.0,
+        "w": 354.0,
+        "h": 354.0,
+        "conf": 0.93,
+        "class": "car"
+      },
+      {
+        "x": 616.0,
+        "y": 415.5,
+        "w": 164.0,
+        "h": 167.0,
+        "conf": 0.89,
+        "class": "car"
+      },
+      {
+        "x": 1174.0,
+        "y": 407.5,
+        "w": 212.0,
+        "h": 231.0,
+        "conf": 0.88,
+        "class": "car"
+      },
+      {
+        "x": 744.5,
+        "y": 567.0,
+        "w": 249.0,
+        "h": 302.0,
+        "conf": 0.87,
+        "class": "motorcycle"
+      },
+      {
+        "x": 306.5,
+        "y": 469.5,
+        "w": 167.0,
+        "h": 241.0,
+        "conf": 0.85,
+        "class": "car"
+      },
+      {
+        "x": 489.0,
+        "y": 505.5,
+        "w": 122.0,
+        "h": 215.0,
+        "conf": 0.85,
+        "class": "motorcycle"
+      },
+      {
+        "x": 353.0,
+        "y": 392.5,
+        "w": 138.0,
+        "h": 133.0,
+        "conf": 0.82,
+        "class": "car"
+      },
+      {
+        "x": 311.5,
+        "y": 426.5,
+        "w": 171.0,
+        "h": 163.0,
+        "conf": 0.46,
+        "class": "car"
+      },
+      {
+        "x": 633.0,
+        "y": 320.0,
+        "w": 92.0,
+        "h": 30.0,
+        "conf": 0.43,
+        "class": "car"
+      },
+      {
+        "x": 436.0,
+        "y": 358.5,
+        "w": 26.0,
+        "h": 35.0,
+        "conf": 0.42,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 987.0,
+        "y": 553.0,
+        "w": 130.0,
+        "h": 46.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "250 تونن 106"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "250 تونن 106"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_010_0_0.jpg"
+    ]
+  },
+  {
+    "id": 11,
+    "timestamp_sec": 38.5,
+    "timestamp_str": "00:38",
+    "frame_path": "frames/frame_011_38s.jpg",
+    "annotated_path": "frames/bbox_frame_011_38s.jpg",
+    "vehicle_count": 7,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 819.0,
+        "y": 351.5,
+        "w": 918.0,
+        "h": 531.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 358.5,
+        "y": 137.5,
+        "w": 487.0,
+        "h": 193.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 884.0,
+        "y": 104.5,
+        "w": 234.0,
+        "h": 111.0,
+        "conf": 0.82,
+        "class": "car"
+      },
+      {
+        "x": 54.5,
+        "y": 114.0,
+        "w": 109.0,
+        "h": 188.0,
+        "conf": 0.62,
+        "class": "truck"
+      },
+      {
+        "x": 1216.0,
+        "y": 84.0,
+        "w": 128.0,
+        "h": 128.0,
+        "conf": 0.62,
+        "class": "motorcycle"
+      },
+      {
+        "x": 123.0,
+        "y": 102.0,
+        "w": 52.0,
+        "h": 36.0,
+        "conf": 0.6,
+        "class": "car"
+      },
+      {
+        "x": 54.5,
+        "y": 114.0,
+        "w": 109.0,
+        "h": 188.0,
+        "conf": 0.46,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 658.0,
+        "y": 459.5,
+        "w": 142.0,
+        "h": 49.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        ""
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        ""
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_011_0_0.jpg"
+    ]
+  },
+  {
+    "id": 12,
+    "timestamp_sec": 42.0,
+    "timestamp_str": "00:42",
+    "frame_path": "frames/frame_012_42s.jpg",
+    "annotated_path": "frames/bbox_frame_012_42s.jpg",
+    "vehicle_count": 5,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 143.0,
+        "y": 299.5,
+        "w": 284.0,
+        "h": 235.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 835.0,
+        "y": 393.0,
+        "w": 888.0,
+        "h": 468.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 428.0,
+        "y": 251.5,
+        "w": 200.0,
+        "h": 71.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 733.0,
+        "y": 226.5,
+        "w": 224.0,
+        "h": 71.0,
+        "conf": 0.67,
+        "class": "car"
+      },
+      {
+        "x": 1202.5,
+        "y": 193.5,
+        "w": 87.0,
+        "h": 59.0,
+        "conf": 0.46,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 68.0,
+        "y": 360.5,
+        "w": 124.0,
+        "h": 35.0,
+        "conf": 1.0
+      },
+      {
+        "x": 487.5,
+        "y": 462.5,
+        "w": 115.0,
+        "h": 41.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "100044-12007"
+      ],
+      [
+        ""
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "100044-12007"
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_012_0_0.jpg",
+      "crops/plate_crop_012_1_0.jpg"
+    ]
+  },
+  {
+    "id": 13,
+    "timestamp_sec": 45.5,
+    "timestamp_str": "00:45",
+    "frame_path": "frames/frame_013_45s.jpg",
+    "annotated_path": "frames/bbox_frame_013_45s.jpg",
+    "vehicle_count": 11,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 1069.5,
+        "y": 306.5,
+        "w": 411.0,
+        "h": 185.0,
+        "conf": 0.94,
+        "class": "car"
+      },
+      {
+        "x": 626.5,
+        "y": 462.0,
+        "w": 959.0,
+        "h": 484.0,
+        "conf": 0.92,
+        "class": "car"
+      },
+      {
+        "x": 176.0,
+        "y": 322.0,
+        "w": 208.0,
+        "h": 104.0,
+        "conf": 0.89,
+        "class": "car"
+      },
+      {
+        "x": 48.0,
+        "y": 226.0,
+        "w": 96.0,
+        "h": 286.0,
+        "conf": 0.7,
+        "class": "bus"
+      },
+      {
+        "x": 40.0,
+        "y": 345.0,
+        "w": 80.0,
+        "h": 176.0,
+        "conf": 0.6,
+        "class": "car"
+      },
+      {
+        "x": 787.0,
+        "y": 249.5,
+        "w": 96.0,
+        "h": 23.0,
+        "conf": 0.55,
+        "class": "car"
+      },
+      {
+        "x": 816.5,
+        "y": 265.0,
+        "w": 75.0,
+        "h": 16.0,
+        "conf": 0.53,
+        "class": "car"
+      },
+      {
+        "x": 1253.5,
+        "y": 271.0,
+        "w": 53.0,
+        "h": 88.0,
+        "conf": 0.51,
+        "class": "car"
+      },
+      {
+        "x": 639.5,
+        "y": 268.5,
+        "w": 287.0,
+        "h": 61.0,
+        "conf": 0.48,
+        "class": "car"
+      },
+      {
+        "x": 1253.5,
+        "y": 295.5,
+        "w": 53.0,
+        "h": 139.0,
+        "conf": 0.47,
+        "class": "car"
+      },
+      {
+        "x": 686.0,
+        "y": 257.5,
+        "w": 198.0,
+        "h": 37.0,
+        "conf": 0.42,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 980.5,
+        "y": 492.5,
+        "w": 163.0,
+        "h": 95.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [
+        "transformer"
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [
+        "transformer"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_013_1_0.jpg"
+    ]
+  },
+  {
+    "id": 14,
+    "timestamp_sec": 49.0,
+    "timestamp_str": "00:49",
+    "frame_path": "frames/frame_014_49s.jpg",
+    "annotated_path": "frames/bbox_frame_014_49s.jpg",
+    "vehicle_count": 6,
+    "plate_count": 3,
+    "vehicles": [
+      {
+        "x": 93.0,
+        "y": 203.5,
+        "w": 186.0,
+        "h": 403.0,
+        "conf": 0.93,
+        "class": "bus"
+      },
+      {
+        "x": 1206.5,
+        "y": 382.5,
+        "w": 147.0,
+        "h": 179.0,
+        "conf": 0.92,
+        "class": "car"
+      },
+      {
+        "x": 634.5,
+        "y": 458.0,
+        "w": 1149.0,
+        "h": 514.0,
+        "conf": 0.9,
+        "class": "car"
+      },
+      {
+        "x": 907.0,
+        "y": 281.0,
+        "w": 302.0,
+        "h": 110.0,
+        "conf": 0.88,
+        "class": "car"
+      },
+      {
+        "x": 292.0,
+        "y": 298.5,
+        "w": 226.0,
+        "h": 121.0,
+        "conf": 0.83,
+        "class": "car"
+      },
+      {
+        "x": 175.0,
+        "y": 588.5,
+        "w": 350.0,
+        "h": 257.0,
+        "conf": 0.78,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 37.5,
+        "y": 324.5,
+        "w": 73.0,
+        "h": 43.0,
+        "conf": 1.0
+      },
+      {
+        "x": 36.5,
+        "y": 326.0,
+        "w": 67.0,
+        "h": 24.0,
+        "conf": 1.0
+      },
+      {
+        "x": 1035.0,
+        "y": 560.5,
+        "w": 208.0,
+        "h": 101.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [],
+      [
+        "",
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [],
+      [
+        "unknown",
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [],
+      [
+        false,
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "اليا 055204893"
+      ],
+      [],
+      [
+        "5-284099",
+        "transformer"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "اليا 055204893"
+      ],
+      [],
+      [
+        "5-284099",
+        "transformer"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_014_0_0.jpg",
+      "crops/plate_crop_014_2_0.jpg",
+      "crops/plate_crop_014_2_1.jpg"
+    ]
+  },
+  {
+    "id": 15,
+    "timestamp_sec": 52.5,
+    "timestamp_str": "00:52",
+    "frame_path": "frames/frame_015_52s.jpg",
+    "annotated_path": "frames/bbox_frame_015_52s.jpg",
+    "vehicle_count": 8,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 704.0,
+        "y": 389.0,
+        "w": 964.0,
+        "h": 606.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 344.5,
+        "y": 199.5,
+        "w": 169.0,
+        "h": 119.0,
+        "conf": 0.91,
+        "class": "car"
+      },
+      {
+        "x": 193.0,
+        "y": 306.0,
+        "w": 386.0,
+        "h": 332.0,
+        "conf": 0.91,
+        "class": "car"
+      },
+      {
+        "x": 1155.5,
+        "y": 181.0,
+        "w": 127.0,
+        "h": 138.0,
+        "conf": 0.9,
+        "class": "car"
+      },
+      {
+        "x": 419.0,
+        "y": 163.0,
+        "w": 62.0,
+        "h": 44.0,
+        "conf": 0.81,
+        "class": "car"
+      },
+      {
+        "x": 551.5,
+        "y": 167.5,
+        "w": 151.0,
+        "h": 115.0,
+        "conf": 0.6,
+        "class": "car"
+      },
+      {
+        "x": 442.5,
+        "y": 155.0,
+        "w": 69.0,
+        "h": 52.0,
+        "conf": 0.59,
+        "class": "car"
+      },
+      {
+        "x": 487.0,
+        "y": 161.0,
+        "w": 58.0,
+        "h": 74.0,
+        "conf": 0.54,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 287.0,
+        "y": 532.5,
+        "w": 110.0,
+        "h": 95.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "نت 2016"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "نت 2016"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_015_0_0.jpg"
+    ]
+  },
+  {
+    "id": 16,
+    "timestamp_sec": 56.0,
+    "timestamp_str": "00:56",
+    "frame_path": "frames/frame_016_56s.jpg",
+    "annotated_path": "frames/bbox_frame_016_56s.jpg",
+    "vehicle_count": 6,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 748.5,
+        "y": 445.5,
+        "w": 1011.0,
+        "h": 539.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 280.0,
+        "y": 283.5,
+        "w": 558.0,
+        "h": 327.0,
+        "conf": 0.92,
+        "class": "car"
+      },
+      {
+        "x": 583.5,
+        "y": 268.0,
+        "w": 69.0,
+        "h": 52.0,
+        "conf": 0.66,
+        "class": "car"
+      },
+      {
+        "x": 571.5,
+        "y": 278.5,
+        "w": 51.0,
+        "h": 67.0,
+        "conf": 0.62,
+        "class": "car"
+      },
+      {
+        "x": 1147.5,
+        "y": 261.0,
+        "w": 259.0,
+        "h": 272.0,
+        "conf": 0.54,
+        "class": "truck"
+      },
+      {
+        "x": 622.5,
+        "y": 254.0,
+        "w": 63.0,
+        "h": 34.0,
+        "conf": 0.41,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 338.0,
+        "y": 609.0,
+        "w": 116.0,
+        "h": 102.0,
+        "conf": 1.0
+      },
+      {
+        "x": 640.0,
+        "y": 689.5,
+        "w": 134.0,
+        "h": 49.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        "",
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown",
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false,
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "FJ686VY",
+        "SUBSCRIBED"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "FJ686VY",
+        "SUBSCRIBED"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_016_0_0.jpg",
+      "crops/plate_crop_016_0_1.jpg"
+    ]
+  },
+  {
+    "id": 17,
+    "timestamp_sec": 59.5,
+    "timestamp_str": "00:59",
+    "frame_path": "frames/frame_017_59s.jpg",
+    "annotated_path": "frames/bbox_frame_017_59s.jpg",
+    "vehicle_count": 2,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 455.0,
+        "y": 407.0,
+        "w": 908.0,
+        "h": 612.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 959.0,
+        "y": 217.5,
+        "w": 642.0,
+        "h": 319.0,
+        "conf": 0.94,
+        "class": "truck"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 18,
+    "timestamp_sec": 63.0,
+    "timestamp_str": "01:03",
+    "frame_path": "frames/frame_018_63s.jpg",
+    "annotated_path": "frames/bbox_frame_018_63s.jpg",
+    "vehicle_count": 6,
+    "plate_count": 4,
+    "vehicles": [
+      {
+        "x": 838.0,
+        "y": 448.0,
+        "w": 526.0,
+        "h": 274.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 132.5,
+        "y": 461.5,
+        "w": 265.0,
+        "h": 195.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 431.0,
+        "y": 440.0,
+        "w": 234.0,
+        "h": 148.0,
+        "conf": 0.92,
+        "class": "car"
+      },
+      {
+        "x": 1052.5,
+        "y": 428.5,
+        "w": 297.0,
+        "h": 213.0,
+        "conf": 0.88,
+        "class": "car"
+      },
+      {
+        "x": 1203.0,
+        "y": 459.5,
+        "w": 154.0,
+        "h": 219.0,
+        "conf": 0.76,
+        "class": "truck"
+      },
+      {
+        "x": 241.0,
+        "y": 413.0,
+        "w": 60.0,
+        "h": 56.0,
+        "conf": 0.57,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 992.0,
+        "y": 505.0,
+        "w": 96.0,
+        "h": 30.0,
+        "conf": 1.0
+      },
+      {
+        "x": 142.5,
+        "y": 499.0,
+        "w": 75.0,
+        "h": 28.0,
+        "conf": 1.0
+      },
+      {
+        "x": 503.0,
+        "y": 466.0,
+        "w": 34.0,
+        "h": 16.0,
+        "conf": 1.0
+      },
+      {
+        "x": 991.0,
+        "y": 504.5,
+        "w": 96.0,
+        "h": 35.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "نت 264716"
+      ],
+      [
+        "2555 تومن 143 ]"
+      ],
+      [
+        ""
+      ],
+      [
+        "نت 264716"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "نت 264716"
+      ],
+      [
+        "2555 تومن 143 ]"
+      ],
+      [
+        ""
+      ],
+      [
+        "نت 264716"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_018_0_0.jpg",
+      "crops/plate_crop_018_1_0.jpg",
+      "crops/plate_crop_018_2_0.jpg",
+      "crops/plate_crop_018_3_0.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "timestamp_sec": 66.5,
+    "timestamp_str": "01:06",
+    "frame_path": "frames/frame_019_66s.jpg",
+    "annotated_path": "frames/bbox_frame_019_66s.jpg",
+    "vehicle_count": 11,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 1038.5,
+        "y": 358.5,
+        "w": 481.0,
+        "h": 329.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 375.0,
+        "y": 381.5,
+        "w": 434.0,
+        "h": 263.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 749.0,
+        "y": 322.0,
+        "w": 192.0,
+        "h": 148.0,
+        "conf": 0.93,
+        "class": "car"
+      },
+      {
+        "x": 107.5,
+        "y": 311.0,
+        "w": 77.0,
+        "h": 60.0,
+        "conf": 0.9,
+        "class": "car"
+      },
+      {
+        "x": 33.5,
+        "y": 302.0,
+        "w": 67.0,
+        "h": 36.0,
+        "conf": 0.8,
+        "class": "car"
+      },
+      {
+        "x": 184.0,
+        "y": 317.5,
+        "w": 46.0,
+        "h": 75.0,
+        "conf": 0.64,
+        "class": "car"
+      },
+      {
+        "x": 644.0,
+        "y": 344.5,
+        "w": 136.0,
+        "h": 135.0,
+        "conf": 0.58,
+        "class": "car"
+      },
+      {
+        "x": 549.0,
+        "y": 163.0,
+        "w": 90.0,
+        "h": 30.0,
+        "conf": 0.57,
+        "class": "truck"
+      },
+      {
+        "x": 43.0,
+        "y": 165.5,
+        "w": 84.0,
+        "h": 33.0,
+        "conf": 0.52,
+        "class": "truck"
+      },
+      {
+        "x": 935.0,
+        "y": 170.5,
+        "w": 48.0,
+        "h": 13.0,
+        "conf": 0.47,
+        "class": "car"
+      },
+      {
+        "x": 216.5,
+        "y": 170.5,
+        "w": 45.0,
+        "h": 9.0,
+        "conf": 0.45,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 444.5,
+        "y": 429.5,
+        "w": 95.0,
+        "h": 31.0,
+        "conf": 1.0
+      },
+      {
+        "x": 631.0,
+        "y": 368.5,
+        "w": 32.0,
+        "h": 19.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [
+        ""
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [
+        "unknown"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [
+        false
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [
+        "2555 تونس 143"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        "FJ686 W"
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [
+        "2555 تونس 143"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [
+        "FJ686 W"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_019_1_0.jpg",
+      "crops/plate_crop_019_6_0.jpg"
+    ]
+  },
+  {
+    "id": 20,
+    "timestamp_sec": 70.0,
+    "timestamp_str": "01:10",
+    "frame_path": "frames/frame_020_70s.jpg",
+    "annotated_path": "frames/bbox_frame_020_70s.jpg",
+    "vehicle_count": 6,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 538.0,
+        "y": 474.0,
+        "w": 1022.0,
+        "h": 480.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 832.0,
+        "y": 385.5,
+        "w": 450.0,
+        "h": 293.0,
+        "conf": 0.89,
+        "class": "car"
+      },
+      {
+        "x": 16.0,
+        "y": 399.0,
+        "w": 32.0,
+        "h": 82.0,
+        "conf": 0.8,
+        "class": "car"
+      },
+      {
+        "x": 58.0,
+        "y": 373.0,
+        "w": 74.0,
+        "h": 70.0,
+        "conf": 0.7,
+        "class": "car"
+      },
+      {
+        "x": 1110.0,
+        "y": 356.0,
+        "w": 340.0,
+        "h": 284.0,
+        "conf": 0.41,
+        "class": "truck"
+      },
+      {
+        "x": 1197.5,
+        "y": 357.0,
+        "w": 163.0,
+        "h": 284.0,
+        "conf": 0.4,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 861.5,
+        "y": 577.5,
+        "w": 175.0,
+        "h": 81.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "2555 تونس 143"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "2555 تونس 143"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_020_0_0.jpg"
+    ]
+  },
+  {
+    "id": 21,
+    "timestamp_sec": 73.5,
+    "timestamp_str": "01:13",
+    "frame_path": "frames/frame_021_73s.jpg",
+    "annotated_path": "frames/bbox_frame_021_73s.jpg",
+    "vehicle_count": 4,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 625.0,
+        "y": 472.5,
+        "w": 1010.0,
+        "h": 483.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 21.0,
+        "y": 370.5,
+        "w": 42.0,
+        "h": 99.0,
+        "conf": 0.67,
+        "class": "car"
+      },
+      {
+        "x": 223.0,
+        "y": 310.5,
+        "w": 86.0,
+        "h": 47.0,
+        "conf": 0.63,
+        "class": "car"
+      },
+      {
+        "x": 994.0,
+        "y": 315.0,
+        "w": 312.0,
+        "h": 110.0,
+        "conf": 0.63,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 22,
+    "timestamp_sec": 77.0,
+    "timestamp_str": "01:17",
+    "frame_path": "frames/frame_022_77s.jpg",
+    "annotated_path": "frames/bbox_frame_022_77s.jpg",
+    "vehicle_count": 1,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 336.5,
+        "y": 364.0,
+        "w": 37.0,
+        "h": 142.0,
+        "conf": 0.49,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 23,
+    "timestamp_sec": 80.5,
+    "timestamp_str": "01:20",
+    "frame_path": "frames/frame_023_80s.jpg",
+    "annotated_path": "frames/bbox_frame_023_80s.jpg",
+    "vehicle_count": 4,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 658.0,
+        "y": 452.5,
+        "w": 986.0,
+        "h": 521.0,
+        "conf": 0.93,
+        "class": "car"
+      },
+      {
+        "x": 155.5,
+        "y": 238.5,
+        "w": 199.0,
+        "h": 169.0,
+        "conf": 0.73,
+        "class": "car"
+      },
+      {
+        "x": 156.5,
+        "y": 238.0,
+        "w": 201.0,
+        "h": 170.0,
+        "conf": 0.42,
+        "class": "truck"
+      },
+      {
+        "x": 1136.5,
+        "y": 301.5,
+        "w": 151.0,
+        "h": 233.0,
+        "conf": 0.41,
+        "class": "motorcycle"
+      }
+    ],
+    "plates": [
+      {
+        "x": 142.0,
+        "y": 280.5,
+        "w": 40.0,
+        "h": 21.0,
+        "conf": 1.0
+      },
+      {
+        "x": 1054.0,
+        "y": 630.0,
+        "w": 190.0,
+        "h": 126.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        "",
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown",
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false,
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "",
+        "FY-543-H"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "",
+        "FY - 543 - H"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_023_0_0.jpg",
+      "crops/plate_crop_023_0_1.jpg"
+    ]
+  },
+  {
+    "id": 24,
+    "timestamp_sec": 84.0,
+    "timestamp_str": "01:24",
+    "frame_path": "frames/frame_024_84s.jpg",
+    "annotated_path": "frames/bbox_frame_024_84s.jpg",
+    "vehicle_count": 2,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 710.5,
+        "y": 402.5,
+        "w": 1135.0,
+        "h": 623.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 752.5,
+        "y": 99.0,
+        "w": 229.0,
+        "h": 118.0,
+        "conf": 0.55,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 25,
+    "timestamp_sec": 87.5,
+    "timestamp_str": "01:27",
+    "frame_path": "frames/frame_025_87s.jpg",
+    "annotated_path": "frames/bbox_frame_025_87s.jpg",
+    "vehicle_count": 2,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 618.0,
+        "y": 416.0,
+        "w": 478.0,
+        "h": 356.0,
+        "conf": 0.53,
+        "class": "truck"
+      },
+      {
+        "x": 617.5,
+        "y": 416.5,
+        "w": 475.0,
+        "h": 353.0,
+        "conf": 0.41,
+        "class": "truck"
+      }
+    ],
+    "plates": [
+      {
+        "x": 717.5,
+        "y": 508.0,
+        "w": 67.0,
+        "h": 44.0,
+        "conf": 1.0
+      },
+      {
+        "x": 717.5,
+        "y": 508.0,
+        "w": 67.0,
+        "h": 44.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "GG\n072-FO"
+      ],
+      [
+        "GG\n072-FO"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "072 - FO GG"
+      ],
+      [
+        "072 - FO GG"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_025_0_0.jpg",
+      "crops/plate_crop_025_1_0.jpg"
+    ]
+  },
+  {
+    "id": 26,
+    "timestamp_sec": 91.0,
+    "timestamp_str": "01:31",
+    "frame_path": "frames/frame_026_91s.jpg",
+    "annotated_path": "frames/bbox_frame_026_91s.jpg",
+    "vehicle_count": 1,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 699.5,
+        "y": 437.5,
+        "w": 713.0,
+        "h": 477.0,
+        "conf": 0.96,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 915.0,
+        "y": 536.0,
+        "w": 168.0,
+        "h": 70.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "FY-543-HNB"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "FY - 543 - HNB"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_026_0_0.jpg"
+    ]
+  },
+  {
+    "id": 27,
+    "timestamp_sec": 94.5,
+    "timestamp_str": "01:34",
+    "frame_path": "frames/frame_027_94s.jpg",
+    "annotated_path": "frames/bbox_frame_027_94s.jpg",
+    "vehicle_count": 2,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 1110.5,
+        "y": 367.0,
+        "w": 339.0,
+        "h": 404.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 456.0,
+        "y": 392.0,
+        "w": 798.0,
+        "h": 380.0,
+        "conf": 0.94,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 793.0,
+        "y": 451.5,
+        "w": 116.0,
+        "h": 75.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [
+        "FY-543-HN"
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [
+        "FY - 543 - HN"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_027_1_0.jpg"
+    ]
+  },
+  {
+    "id": 28,
+    "timestamp_sec": 98.0,
+    "timestamp_str": "01:38",
+    "frame_path": "frames/frame_028_98s.jpg",
+    "annotated_path": "frames/bbox_frame_028_98s.jpg",
+    "vehicle_count": 2,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 640.0,
+        "y": 406.5,
+        "w": 1278.0,
+        "h": 613.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 254.5,
+        "y": 206.0,
+        "w": 439.0,
+        "h": 160.0,
+        "conf": 0.89,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 29,
+    "timestamp_sec": 101.5,
+    "timestamp_str": "01:41",
+    "frame_path": "frames/frame_029_101s.jpg",
+    "annotated_path": "frames/bbox_frame_029_101s.jpg",
+    "vehicle_count": 3,
+    "plate_count": 3,
+    "vehicles": [
+      {
+        "x": 574.5,
+        "y": 371.0,
+        "w": 571.0,
+        "h": 472.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 988.0,
+        "y": 329.5,
+        "w": 584.0,
+        "h": 393.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 236.5,
+        "y": 158.0,
+        "w": 177.0,
+        "h": 168.0,
+        "conf": 0.55,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 676.5,
+        "y": 509.0,
+        "w": 165.0,
+        "h": 58.0,
+        "conf": 1.0
+      },
+      {
+        "x": 713.0,
+        "y": 506.0,
+        "w": 92.0,
+        "h": 66.0,
+        "conf": 1.0
+      },
+      {
+        "x": 170.5,
+        "y": 162.0,
+        "w": 21.0,
+        "h": 22.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "5555 تونس 91"
+      ],
+      [
+        "5555 تون"
+      ],
+      [
+        ""
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "5555 تونس 91"
+      ],
+      [
+        "5555 تون"
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_029_0_0.jpg",
+      "crops/plate_crop_029_1_0.jpg",
+      "crops/plate_crop_029_2_0.jpg"
+    ]
+  },
+  {
+    "id": 30,
+    "timestamp_sec": 105.0,
+    "timestamp_str": "01:45",
+    "frame_path": "frames/frame_030_105s.jpg",
+    "annotated_path": "frames/bbox_frame_030_105s.jpg",
+    "vehicle_count": 5,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 528.0,
+        "y": 469.0,
+        "w": 1054.0,
+        "h": 376.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 908.0,
+        "y": 377.5,
+        "w": 358.0,
+        "h": 127.0,
+        "conf": 0.89,
+        "class": "car"
+      },
+      {
+        "x": 113.0,
+        "y": 607.0,
+        "w": 226.0,
+        "h": 220.0,
+        "conf": 0.82,
+        "class": "car"
+      },
+      {
+        "x": 1062.0,
+        "y": 338.0,
+        "w": 84.0,
+        "h": 36.0,
+        "conf": 0.47,
+        "class": "car"
+      },
+      {
+        "x": 51.5,
+        "y": 343.0,
+        "w": 103.0,
+        "h": 44.0,
+        "conf": 0.42,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 900.0,
+        "y": 376.0,
+        "w": 376.0,
+        "h": 136.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [],
+      [
+        ""
+      ]
+    ],
+    "ordered_ocr": [
+      [],
+      [
+        ""
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_030_1_0.jpg"
+    ]
+  },
+  {
+    "id": 31,
+    "timestamp_sec": 108.5,
+    "timestamp_str": "01:48",
+    "frame_path": "frames/frame_031_108s.jpg",
+    "annotated_path": "frames/bbox_frame_031_108s.jpg",
+    "vehicle_count": 4,
+    "plate_count": 2,
+    "vehicles": [
+      {
+        "x": 547.0,
+        "y": 456.5,
+        "w": 482.0,
+        "h": 391.0,
+        "conf": 0.95,
+        "class": "car"
+      },
+      {
+        "x": 132.0,
+        "y": 370.0,
+        "w": 262.0,
+        "h": 232.0,
+        "conf": 0.93,
+        "class": "car"
+      },
+      {
+        "x": 1002.5,
+        "y": 340.5,
+        "w": 175.0,
+        "h": 139.0,
+        "conf": 0.89,
+        "class": "car"
+      },
+      {
+        "x": 304.5,
+        "y": 289.5,
+        "w": 171.0,
+        "h": 121.0,
+        "conf": 0.59,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 552.5,
+        "y": 588.5,
+        "w": 175.0,
+        "h": 53.0,
+        "conf": 1.0
+      },
+      {
+        "x": 14.0,
+        "y": 443.0,
+        "w": 28.0,
+        "h": 26.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "2936 تونس 80"
+      ],
+      [
+        "340"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "2936 تونس 80"
+      ],
+      [
+        "340"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_031_0_0.jpg",
+      "crops/plate_crop_031_1_0.jpg"
+    ]
+  },
+  {
+    "id": 32,
+    "timestamp_sec": 112.0,
+    "timestamp_str": "01:52",
+    "frame_path": "frames/frame_032_112s.jpg",
+    "annotated_path": "frames/bbox_frame_032_112s.jpg",
+    "vehicle_count": 4,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 576.0,
+        "y": 455.0,
+        "w": 664.0,
+        "h": 494.0,
+        "conf": 0.52,
+        "class": "car"
+      },
+      {
+        "x": 1264.0,
+        "y": 206.5,
+        "w": 32.0,
+        "h": 143.0,
+        "conf": 0.51,
+        "class": "car"
+      },
+      {
+        "x": 856.5,
+        "y": 144.5,
+        "w": 89.0,
+        "h": 45.0,
+        "conf": 0.44,
+        "class": "car"
+      },
+      {
+        "x": 40.0,
+        "y": 258.5,
+        "w": 80.0,
+        "h": 255.0,
+        "conf": 0.42,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 33,
+    "timestamp_sec": 115.5,
+    "timestamp_str": "01:55",
+    "frame_path": "frames/frame_033_115s.jpg",
+    "annotated_path": "frames/bbox_frame_033_115s.jpg",
+    "vehicle_count": 2,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 658.5,
+        "y": 355.0,
+        "w": 845.0,
+        "h": 622.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 212.5,
+        "y": 219.0,
+        "w": 261.0,
+        "h": 322.0,
+        "conf": 0.71,
+        "class": "motorcycle"
+      }
+    ],
+    "plates": [
+      {
+        "x": 491.0,
+        "y": 358.5,
+        "w": 246.0,
+        "h": 95.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "نت 267015\nAUTOHAUS WALTER GMBH WEILHEIM"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "نت 267015 \n AUTOHAUS WALTER GMBH WEILHEIM"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_033_0_0.jpg"
+    ]
+  },
+  {
+    "id": 34,
+    "timestamp_sec": 119.0,
+    "timestamp_str": "01:59",
+    "frame_path": "frames/frame_034_119s.jpg",
+    "annotated_path": "frames/bbox_frame_034_119s.jpg",
+    "vehicle_count": 2,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 648.0,
+        "y": 438.5,
+        "w": 738.0,
+        "h": 523.0,
+        "conf": 0.97,
+        "class": "car"
+      },
+      {
+        "x": 58.5,
+        "y": 305.5,
+        "w": 117.0,
+        "h": 257.0,
+        "conf": 0.93,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 552.5,
+        "y": 597.5,
+        "w": 219.0,
+        "h": 71.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "نت 211173"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "نت 211173"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_034_0_0.jpg"
+    ]
+  },
+  {
+    "id": 35,
+    "timestamp_sec": 122.5,
+    "timestamp_str": "02:02",
+    "frame_path": "frames/frame_035_122s.jpg",
+    "annotated_path": "frames/bbox_frame_035_122s.jpg",
+    "vehicle_count": 1,
+    "plate_count": 1,
+    "vehicles": [
+      {
+        "x": 581.0,
+        "y": 431.5,
+        "w": 606.0,
+        "h": 563.0,
+        "conf": 0.92,
+        "class": "car"
+      }
+    ],
+    "plates": [
+      {
+        "x": 508.5,
+        "y": 430.5,
+        "w": 225.0,
+        "h": 99.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "CAG 237006"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "CAG 237006"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_035_0_0.jpg"
+    ]
+  },
+  {
+    "id": 36,
+    "timestamp_sec": 126.0,
+    "timestamp_str": "02:06",
+    "frame_path": "frames/frame_036_126s.jpg",
+    "annotated_path": "frames/bbox_frame_036_126s.jpg",
+    "vehicle_count": 3,
+    "plate_count": 3,
+    "vehicles": [
+      {
+        "x": 312.5,
+        "y": 397.0,
+        "w": 623.0,
+        "h": 630.0,
+        "conf": 0.96,
+        "class": "car"
+      },
+      {
+        "x": 730.5,
+        "y": 301.5,
+        "w": 625.0,
+        "h": 357.0,
+        "conf": 0.89,
+        "class": "car"
+      },
+      {
+        "x": 1087.5,
+        "y": 289.5,
+        "w": 331.0,
+        "h": 255.0,
+        "conf": 0.84,
+        "class": "motorcycle"
+      }
+    ],
+    "plates": [
+      {
+        "x": 208.0,
+        "y": 600.0,
+        "w": 304.0,
+        "h": 104.0,
+        "conf": 1.0
+      },
+      {
+        "x": 924.0,
+        "y": 420.5,
+        "w": 134.0,
+        "h": 51.0,
+        "conf": 1.0
+      },
+      {
+        "x": 948.5,
+        "y": 411.0,
+        "w": 85.0,
+        "h": 36.0,
+        "conf": 1.0
+      }
+    ],
+    "cleaned_plate": [
+      [
+        ""
+      ],
+      [
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "plate_format": [
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ],
+      [
+        "unknown"
+      ]
+    ],
+    "is_valid": [
+      [
+        false
+      ],
+      [
+        false
+      ],
+      [
+        false
+      ]
+    ],
+    "raw_ocr": [
+      [
+        "HOME 197"
+      ],
+      [
+        "2226054"
+      ],
+      [
+        "1909"
+      ]
+    ],
+    "ordered_ocr": [
+      [
+        "HOME 197"
+      ],
+      [
+        "2226054"
+      ],
+      [
+        "1909"
+      ]
+    ],
+    "plate_crops": [
+      "crops/plate_crop_036_0_0.jpg",
+      "crops/plate_crop_036_1_0.jpg",
+      "crops/plate_crop_036_2_0.jpg"
+    ]
+  },
+  {
+    "id": 37,
+    "timestamp_sec": 129.5,
+    "timestamp_str": "02:09",
+    "frame_path": "frames/frame_037_129s.jpg",
+    "annotated_path": "frames/bbox_frame_037_129s.jpg",
+    "vehicle_count": 1,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 1094.0,
+        "y": 401.0,
+        "w": 372.0,
+        "h": 308.0,
+        "conf": 0.89,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 38,
+    "timestamp_sec": 133.0,
+    "timestamp_str": "02:13",
+    "frame_path": "frames/frame_038_133s.jpg",
+    "annotated_path": "frames/bbox_frame_038_133s.jpg",
+    "vehicle_count": 1,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 793.5,
+        "y": 475.5,
+        "w": 971.0,
+        "h": 477.0,
+        "conf": 0.93,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 39,
+    "timestamp_sec": 136.5,
+    "timestamp_str": "02:16",
+    "frame_path": "frames/frame_039_136s.jpg",
+    "annotated_path": "frames/bbox_frame_039_136s.jpg",
+    "vehicle_count": 1,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 344.0,
+        "y": 473.5,
+        "w": 192.0,
+        "h": 341.0,
+        "conf": 0.52,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  },
+  {
+    "id": 40,
+    "timestamp_sec": 140.0,
+    "timestamp_str": "02:20",
+    "frame_path": "frames/frame_040_140s.jpg",
+    "annotated_path": "frames/bbox_frame_040_140s.jpg",
+    "vehicle_count": 1,
+    "plate_count": 0,
+    "vehicles": [
+      {
+        "x": 603.5,
+        "y": 446.5,
+        "w": 461.0,
+        "h": 349.0,
+        "conf": 0.94,
+        "class": "car"
+      }
+    ],
+    "plates": [],
+    "cleaned_plate": [
+      []
+    ],
+    "plate_format": [
+      []
+    ],
+    "is_valid": [
+      []
+    ],
+    "raw_ocr": [
+      []
+    ],
+    "ordered_ocr": [
+      []
+    ],
+    "plate_crops": []
+  }
+]

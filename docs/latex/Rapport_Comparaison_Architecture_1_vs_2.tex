@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.9cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\TeXXeTstate=1
+\setmainfont{Segoe UI}
+\setmonofont[Scale=0.87]{Consolas}
+\newfontfamily\arabicfont[Script=Arabic]{Tahoma}
+\newcommand{\ar}[1]{{\beginR\arabicfont #1\endR}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+
+\definecolor{arch1col}{HTML}{4F46E5}
+\definecolor{arch2col}{HTML}{059669}
+\definecolor{primary}{HTML}{1E293B}
+\definecolor{lightbg}{HTML}{F8FAFC}
+\definecolor{goldbg}{HTML}{FFFBEB}
+\definecolor{goldborder}{HTML}{D97706}
+
+\titleformat{\section}{\Large\bfseries\color{primary}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{arch1col}}{\thesubsection}{0.5em}{}
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=2pt, topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{gray}Étude Comparative — Architecture 1 vs Architecture 2 (ANPR Tunisien)}
+\rhead{\small\color{gray}I3 Data Engineering | FSS Sfax}
+\cfoot{\small\thepage}
+
+\newcommand{\callout}[4]{%
+  \vspace{4pt}\noindent\fcolorbox{#1}{#2}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{#1}#3}\par\vspace{2pt}#4%
+    }%
+  }\vspace{4pt}%
+}
+
+\begin{document}
+
+\noindent\fcolorbox{primary}{lightbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \begin{center}
+      {\small\textbf{\color{arch1col}UNIVERSITÉ DE SFAX — FACULTÉ DES SCIENCES DE SFAX (FSS) | I3 DATA ENGINEERING}}\\[4pt]
+      {\LARGE\bfseries\color{primary}Étude Comparative Détaillée :\\Architecture 1 (Roboflow Cloud) vs Architecture 2 (Python SOTA Hors-Ligne)}\\[6pt]
+      \begin{tabularx}{\linewidth}{@{}lX@{}}
+        \textbf{Réalisé par :} & Med Salim Gharsellaoui \& Nour Abed \quad (\textbf{Filière :} I3 Data Engineering) \\
+        \textbf{Encadrante :} & Mme Sahar Dammak \\
+        \textbf{Jeu de test commun :} & Car Meet Tunisie 2025 ($1280\times 720$, $60$\,FPS) — 41 trames clés \& 1\,800 trames/min
+      \end{tabularx}
+    \end{center}
+  }%
+}
+\vspace{8pt}
+
+\callout{goldborder}{goldbg}{Synthèse Exécutive : Deux Philosophies Complémentaires}{
+Cette étude compare rigoureusement deux paradigmes d'ingénierie pour l'ANPR tunisien sur le même flux vidéo :
+\textbf{l'Architecture 1} (orchestration low-code \textbf{Roboflow Workflows + Google Vision OCR}, idéale pour le prototypage rapide grâce à un OCR Cloud très puissant) face à \textbf{l'Architecture 2} (pipeline modulaire \textbf{Python + OpenCV/PyTorch + PaddleOCR SOTA}, 100\,\% hors-ligne, enrichi par \emph{Zero-DCE++, Retinex, SAHI, Homographie, Top-Hat/Polarité, Wiener, MFSR, ByteTrack/Kalman} et \emph{MVCP}). Tous les résultats présentés proviennent exclusivement d'exécutions vérifiées, sans aucune extrapolation.
+}
+
+\section{Comparaison Technique Bloc par Bloc}
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Critère / Étape} & \textbf{\color{arch1col}Architecture 1 : Roboflow Workflows} & \textbf{\color{arch2col}Architecture 2 : Pipeline Python SOTA} \\
+\midrule
+\textbf{Orchestration} & Graphe géré (\texttt{v1.0}, 13 blocs \texttt{roboflow\_core/} + 1 bloc Python \texttt{Validate\_Plate}). & Code Python 3.12 modulaire (\texttt{arch2\_pipeline/}) + FastAPI + tableau de bord Web. \\
+\addlinespace[2pt]
+\textbf{Étape 1 : Amélioration image} & \textbf{Aucune} (image brute soumise aux détecteurs ; sensible aux ombres/contre-jours). & \textbf{Courbe Zero-DCE++ \cite{li2021} + Retinex MSR \cite{jobson1997} + Anti-reflets + CLAHE LAB \cite{zuiderveld1994}} activés selon ombre locale. \\
+\addlinespace[2pt]
+\textbf{Étape 2 : Détection véhicules} & \texttt{coco/50} ($\ge 0{,}40$) figé, passe unique plein cadre. & \texttt{yolo11n.pt} \cite{yolo11} ($\ge 0{,}25$) + \textbf{SAHI $2\times 2$} \cite{akyon2022} (\texttt{imgsz=960} en image fixe). \\
+\addlinespace[2pt]
+\textbf{Étape 3 : Détection plaques \& doublons} & \texttt{lpr-rxg4e/4} ($\ge 0{,}45$) avec \texttt{overlap: "none"} $\implies$ \textbf{doublons inter-véhicules constatés}. & Poids tunisiens locaux + \textbf{zoom sous-ROI pare-chocs} + \textbf{NMS pré-OCR (IoU $0{,}50$ + IoMin $0{,}70$)} : 44 doublons éliminés sur 41 trames. \\
+\addlinespace[2pt]
+\textbf{Étape 4 : Prétraitement vignette} & \textbf{Aucun} recadrage perspectif ni normalisation de contraste. & \textbf{Homographie 4 pts} ($\ge 52\,\%$) + \textbf{Top-Hat + inversion de polarité} (blanc/noir $\to$ noir/blanc) + \textbf{Wiener} + \textbf{MFSR ECC} \cite{nascimento2025}. \\
+\addlinespace[2pt]
+\textbf{Étape 5 : Moteur OCR arabe} & \texttt{google\_vision\_ocr@v1} (\texttt{ar}, \texttt{en}) + \texttt{stitch@v2} ($40$\,px). Très fort sur petit texte arabe. & \texttt{PP-OCRv5\_server\_rec} + \textbf{Ensemble \texttt{arabic\_PP-OCRv5/v3}} \cite{cui2025} + lecture interstice + garde RTL. \\
+\addlinespace[2pt]
+\textbf{Suivi vidéo \& coût OCR} & \emph{Stateless} (1 appel Cloud par plaque sur chaque trame ; pas d'historique). & \textbf{ByteTrack 2 passes + Kalman 8 états} \cite{zhang2022} + netteté + \textbf{MVCP} \cite{nascimento2025} $\implies$ \textbf{$-79{,}7\,\%$ d'appels OCR}. \\
+\addlinespace[2pt]
+\textbf{Scènes vides \& rendu} & \texttt{StreamError} observé antérieurement ; boîtes sans étiquette sur vidéo. & Repli pleine trame vérifié ($0$ erreur sur $67+12$ trames vides) + étiquettes arabes \textbf{Pillow + BiDi} sans \texttt{????}. \\
+\addlinespace[2pt]
+\textbf{Autonomie \& coûts} & Dépend du réseau et de crédits Cloud (\texttt{cycleCreditCap: 10}). & \textbf{100\,\% hors-ligne, gratuit et illimité}, reproductible sur poste standard. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Comparaison Quantitative Mesurée}
+
+\subsection{Benchmark sur les 41 Trames Clés (\texttt{anpr\_web\_report/})}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Indicateur mesuré (41 trames)} & \textbf{Architecture 1} & \textbf{Arch 2 (Base)} & \textbf{Arch 2 (SOTA Finale)} \\
+\midrule
+Véhicules détectés & \textbf{207} & 152 & \textbf{197} ($+29{,}6\,\%$ vs Base) \\
+Plaques retenues avant OCR & 59 \emph{(avec doublons)} & 32 & \textbf{37} \\
+Doublons / sous-boîtes supprimés pré-OCR & 0 & 26 & \textbf{44} ($+69{,}2\,\%$) \\
+\textbf{Validations syntaxiques tunisiennes strictes} & — \emph{(non agrégé)} & 2 & \textbf{7} (\textbf{$\times\,3{,}5$}) \\
+Latence à chaud (CPU) / Exécution & API Cloud & $574{,}46$\,ms ($1{,}74$\,FPS) & $3\,971{,}74$\,ms (SAHI + Serveur) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Qualité OCR constatée :} sur plaques très petites ou floues, Google Vision OCR (Arch 1) conserve un avantage brut sur le mot \ar{تونس} (ex. \texttt{989} \ar{تونس} \texttt{231}, \texttt{2555} \ar{تونس} \texttt{143}, \texttt{2936} \ar{تونس} \texttt{80}), tandis que nos améliorations CV ont permis à l'Architecture 2 hors-ligne de valider rigoureusement \textbf{7 plaques sur les 41 trames} (\texttt{23} \ar{تونس} \texttt{989}, \texttt{264716} \ar{ن ت}, \texttt{143} \ar{تونس} \texttt{2555}, \texttt{91} \ar{تونس} \texttt{5555}, \texttt{80} \ar{تونس} \texttt{2936}, \texttt{267015} \ar{ن ت}, \texttt{211173} \ar{ن ت}) sans aucune API payante.
+
+\subsection{Traitement Vidéo Continu (1\,800 trames / 60 secondes)}
+\begin{itemize}
+  \item \textbf{Architecture 1 (Minute 1, \texttt{0:00-1:00}) :} \texttt{1 800 / 1 800} trames rendues sur Roboflow ; doublons visibles sur la trame 1\,800 à cause de \texttt{overlap: "none"} ; pas d'étiquettes textuelles incrustées.
+  \item \textbf{Architecture 2 SOTA (Minute 1, \texttt{0:00-1:00}) :} \texttt{1 800 / 1 800} trames traitées en \texttt{2 202,9 s} ($0{,}82$\,FPS CPU), \texttt{7 851} véhicules, \texttt{1 455} plaques suivies en \textbf{\texttt{80} pistes uniques}, \texttt{288} doublons supprimés pré-OCR, seulement \textbf{\texttt{296} appels OCR} (\textbf{$-79{,}7\,\%$}) dont \textbf{\texttt{51} fusions MFSR}, avec pistes propres (\texttt{231} \ar{تونس} \texttt{989}, \texttt{264716} \ar{ن ت}, \texttt{FJ686VY} à stabilité $1{,}0$).
+  \item \textbf{Architecture 2 (Minute 2, \texttt{1:00-2:00}) :} \texttt{1 800 / 1 800} trames en \texttt{738,04 s} ($2{,}44$\,FPS CPU), \textbf{\texttt{67} trames vides gérées sans erreur}, \texttt{393} doublons supprimés pré-OCR, \texttt{301} appels OCR (\textbf{$-77{,}4\,\%$}), \texttt{44} pistes (\texttt{80} \ar{تونس} \texttt{2936}, \texttt{211173} \ar{ن ت}, \texttt{267015} \ar{ن ت}).
+\end{itemize}
+
+\section{Notre Contribution et Points Forts de Ce Travail}
+Pour la soutenance académique, quatre apports techniques majeurs distinguent ce projet d'une simple utilisation de bibliothèques prêtes à l'emploi :
+
+\begin{enumerate}
+  \item \textbf{Diagnostic rigoureux et comparaison scientifiquement équitable :} nous avons conçu un contrat d'évaluation strictement identique (\texttt{validate\_tunisian\_plate} partagé sur NFKC, Bidi, \ar{٠}--\ar{٩} et substitutions numériques) tout en mesurant l'erreur à chaque étage sans masquer les échecs. L'audit d'Architecture 1 a révélé précisément pourquoi des doublons et un \texttt{StreamError} survenaient.
+  \item \textbf{Spécialisation physique aux plaques tunisiennes blanc-sur-noir :} au lieu d'envoyer des vignettes sombres brutes à l'OCR, la combinaison \textbf{Homographie sécurisée $\ge 52\,\%$ + Morphologie Top-Hat + Inversion automatique de polarité + Wiener} résout directement le décalage de distribution entre plaques noires tunisiennes et moteurs OCR entraînés sur texte noir sur fond blanc.
+  \item \textbf{Architecture vidéo sobre en calcul grâce au couple ByteTrack + Netteté + MFSR + MVCP :} nous ne gaspillons pas l'OCR sur des images floues ni sur des boîtes redondantes. La suppression NMS IoU+IoMin, l'ordonnancement par netteté (Laplacien + Tenengrad), la fusion multi-trames sous-pixel (\texttt{findTransformECC}) et le vote positionnel MVCP réduisent les appels OCR de \textbf{$-79{,}7\,\%$} tout en stabilisant les plaques bruitées.
+  \item \textbf{Correction complète du rendu bidirectionnel arabe sur vidéo (\texttt{????} $\to$ arabe lisible) :} remplacement de \texttt{cv2.putText} par un moteur Pillow + \texttt{arabic\_reshaper} + \texttt{python-bidi} appliqué \emph{exclusivement aux segments arabes} afin de préserver la lecture physique gauche $\to$ droite de \texttt{231} \ar{تونس} \texttt{989} et \texttt{264716} \ar{ن ت}.
+\end{enumerate}
+
+\section{Recommandation Stratégique Finale}
+\begin{itemize}
+  \item \textbf{Choisir l'Architecture 1} pour valider rapidement un prototype visuel ou lorsque la bande passante Cloud, le budget API et la qualité OCR de Google Vision sur plaques microscopiques priment sur la souveraineté et le temps réel.
+  \item \textbf{Choisir l'Architecture 2} pour tout déploiement réel (péages, parkings, villes intelligentes tunisiennes) exigeant \textbf{autonomie hors-ligne, coût nul par requête, suivi temporel par véhicule, zéro doublon et confidentialité des données}. Un fine-tuning d'\texttt{arabic\_PP-OCRv5\_mobile\_rec} sur un jeu synthétique/réel tunisien combiné à une exécution GPU CUDA permettra à l'Architecture 2 de surpasser définitivement l'Architecture 1 sur l'ensemble des métriques.
+\end{itemize}
+
+\begin{thebibliography}{9}\small
+\bibitem{li2021} C. Li, C. Guo, C. C. Loy, \emph{Zero-DCE++: Learning to Enhance Low-Light Image via Zero-Reference Deep Curve Estimation}, IEEE TPAMI, 2021 (\texttt{DOI: 10.1109/TPAMI.2021.3063604}).
+\bibitem{jobson1997} D. J. Jobson, Z. Rahman, G. A. Woodell, \emph{A Multiscale Retinex}, IEEE Trans. Image Processing, 1997.
+\bibitem{zuiderveld1994} K. Zuiderveld, \emph{CLAHE}, Graphics Gems IV, Academic Press, 1994.
+\bibitem{yolo11} G. Jocher et J. Qiu, \emph{Ultralytics YOLO11}, Ultralytics, 2024 (\url{https://github.com/ultralytics/ultralytics}).
+\bibitem{akyon2022} F. C. Akyon et al., \emph{SAHI: Slicing Aided Hyper Inference}, IEEE ICIP, 2022 (\texttt{arXiv:2202.06934}).
+\bibitem{zhang2022} Y. Zhang et al., \emph{ByteTrack}, ECCV, 2022 (\texttt{arXiv:2110.06864}).
+\bibitem{cui2025} C. Cui et al., \emph{PaddleOCR 3.0 / PP-OCRv5}, 2025 (\texttt{arXiv:2507.05595}).
+\bibitem{nascimento2025} V. Nascimento, R. Laroca, D. Menotti et al., \emph{UFPR-SR-Plates (MFSR \& MVCP)}, 2025 (\texttt{arXiv:2505.06393}).
+\end{thebibliography}
+
+\end{document}

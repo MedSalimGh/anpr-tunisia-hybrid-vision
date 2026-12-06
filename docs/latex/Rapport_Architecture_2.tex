@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.9cm,bottom=1.9cm]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\TeXXeTstate=1
+\setmainfont{Segoe UI}
+\setmonofont[Scale=0.87]{Consolas}
+\newfontfamily\arabicfont[Script=Arabic]{Tahoma}
+\newcommand{\ar}[1]{{\beginR\arabicfont #1\endR}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black]{hyperref}
+
+\definecolor{primary}{HTML}{065F46}
+\definecolor{accent}{HTML}{0F4C81}
+\definecolor{highlight}{HTML}{047857}
+\definecolor{lightbg}{HTML}{F0FDF4}
+\definecolor{slatebg}{HTML}{F8FAFC}
+
+\titleformat{\section}{\Large\bfseries\color{primary}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.5em}{}
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=2pt, topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{gray}ANPR Tunisien — Architecture 2 (Pipeline Modulaire SOTA Hors-Ligne)}
+\rhead{\small\color{gray}I3 Data Engineering | FSS Sfax}
+\cfoot{\small\thepage}
+
+\newcommand{\callout}[3]{%
+  \vspace{4pt}\noindent\fcolorbox{#1}{lightbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{#1}#2}\par\vspace{2pt}#3%
+    }%
+  }\vspace{4pt}%
+}
+
+\begin{document}
+
+\noindent\fcolorbox{primary}{lightbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \begin{center}
+      {\small\textbf{\color{accent}UNIVERSITÉ DE SFAX — FACULTÉ DES SCIENCES DE SFAX (FSS) | I3 DATA ENGINEERING}}\\[4pt]
+      {\LARGE\bfseries\color{primary}Rapport Technique — Architecture 2 :\\Pipeline ANPR Tunisien Modulaire SOTA 100\,\% Hors-Ligne}\\[6pt]
+      \begin{tabular}{@{}ll@{}}
+        \textbf{Réalisé par :} & Med Salim Gharsellaoui \& Nour Abed \quad (\textbf{Filière :} I3 Data Engineering) \\
+        \textbf{Encadrante :} & Mme Sahar Dammak \\
+        \textbf{Architecture :} & Python 3.12 modulaire (\texttt{arch2\_pipeline/}) + FastAPI + Dashboard Web interactif
+      \end{tabular}
+    \end{center}
+  }%
+}
+\vspace{8pt}
+
+\callout{primary}{Vue d'ensemble et Contribution Majeure}{
+L'\textbf{Architecture 2} remplace entièrement la dépendance Cloud de l'Architecture 1 par un pipeline \textbf{100\,\% autonome, hors-ligne et reproductible} divisé en \textbf{5 étapes scientifiques explicites}. Son originalité majeure réside dans l'intégration conjointe de techniques récentes d'amélioration d'image (2021--2025) spécifiquement calibrées pour les \textbf{plaques tunisiennes blanc-sur-noir} et le suivi vidéo (\textbf{Zero-DCE++}, \textbf{Retinex MSR}, \textbf{SAHI}, \textbf{Homographie 4 points}, \textbf{Top-Hat + Inversion de polarité}, \textbf{Wiener + MFSR}, \textbf{ByteTrack/Kalman}, \textbf{PP-OCRv5 + ensemble arabe} et \textbf{MVCP}). Ces innovations ont multiplié par \textbf{3,5} les validations syntaxiques strictes (\texttt{2} $\to$ \texttt{7} sur 41 trames) et réduit de \textbf{79,7\,\%} les appels OCR vidéo.
+}
+
+\section{Architecture du Pipeline en 5 Étapes + Suivi Temporel}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=4.5mm and 5.5mm,
+  st/.style={rectangle, rounded corners=3pt, draw=primary, fill=slatebg, font=\scriptsize\sffamily, align=center, minimum height=9mm, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}, thick, color=primary}
+]
+\node[st] (s1) {\textbf{Étape 1 : Scène}\\Zero-DCE++ $\cdot$ MSR\\Anti-reflets $\cdot$ CLAHE};
+\node[st, right=of s1] (s2) {\textbf{Étape 2 : Véhicules}\\\texttt{yolo11n.pt}\\+\,SAHI $2\times 2$ (\texttt{960})};
+\node[st, right=of s2] (s3) {\textbf{Étape 3 : Plaques}\\Poids locaux + Pare-chocs\\+\,\textbf{NMS IoU/IoMin}};
+\node[st, below=6mm of s3] (s4) {\textbf{Étape 4 : Vignette}\\Homographie 4 pts $\cdot$ Wiener\\Top-Hat/Polarité $\cdot$ \textbf{MFSR}};
+\node[st, left=of s4] (s5) {\textbf{Étape 5 : OCR Arabe}\\\texttt{PP-OCRv5\_srv} + \texttt{ar5/ar3}\\Interstice + Ordre + \textbf{MVCP}};
+\node[st, left=of s5, draw=accent] (vid) {\textbf{Suivi Vidéo}\\ByteTrack + Kalman\\Netteté + Pillow BiDi};
+
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\draw[arr] (s5) -- (vid);
+\end{tikzpicture}
+\end{center}
+
+\section{Techniques d'Amélioration d'Image et Choix des Modèles}
+
+\subsection{Étape 1 : Amélioration Globale de la Scène (\texttt{stage1\_enhancer.py})}
+Les vidéos de rassemblements automobiles (\emph{car meets}) mêlent contre-jours violents, phares éblouissants et plaques placées dans l'ombre des pare-chocs. Envoyer l'image brute dégrade la détection. Nous avons combiné quatre techniques complémentaires :
+\begin{itemize}
+  \item \textbf{Courbe d'exposition inspirée de Zero-DCE++ \cite{li2021}:} estime une carte d'illumination lissée sur un proxy réduit ($\le 320$\,px) et applique $6$ itérations de la courbe quadratique $I_{t+1} = I_t + \alpha \cdot I_t (1 - I_t)$ avec $\alpha \in [-0{,}35;\,+0{,}90]$. \emph{Pourquoi :} éclaircit localement les pare-chocs sombres sans surexposer le ciel et ne nécessite aucun modèle lourd supplémentaire.
+  \item \textbf{Retinex Multi-Échelle rapide sur luminance $L^*$ \cite{jobson1997}:} calcule l'enveloppe logarithmique multi-échelles ($\sigma \in \{3, 10, 24\}$) à demi-résolution puis normalise par percentiles $(1{,}5\,\%, 98{,}5\,\%)$. \emph{Pourquoi :} compresse la dynamique ombres/lumières tout en divisant par $4$ la mémoire et le coût CPU par rapport à un Retinex pleine taille.
+  \item \textbf{Suppression des reflets spéculaires \& CLAHE dans l'espace LAB \cite{zuiderveld1994}:} atténue les pics $L^* > 235$ dus aux phares/chromes, puis applique \emph{CLAHE} (\texttt{clipLimit=2.2}, grille $8\times 8$) uniquement sur $L^*$. \emph{Pourquoi :} préserver les canaux chromatiques $(a^*, b^*)$ sans introduire de dérive de couleur ni amplifier le bruit uniforme.
+  \item \textbf{Déclenchement sensible aux ombres (\texttt{shadow\_ratio}):} s'active dès que la moyenne $L^* < 105$ \emph{ou} que plus de $18\,\%$ des pixels sont en ombre ($L^* < 75$), traitant ainsi les zones sombres même en plein jour.
+\end{itemize}
+
+\subsection{Étapes 2 \& 3 : Détection Multi-Échelles et Déduplication (\texttt{stage2}, \texttt{stage3})}
+\begin{itemize}
+  \item \textbf{Modèle véhicules — \texttt{yolo11n.pt} \cite{yolo11} + SAHI \cite{akyon2022}:} \emph{Pourquoi \texttt{yolo11n} :} compromis optimal latence/précision sur CPU ($6$\,M paramètres vs $25+$M pour \texttt{m/l}). \emph{Pourquoi SAHI (\texttt{2×2}, recouvrement $20\,\%$) :} sur une scène $1280\times 720$, un véhicule lointain est écrasé par le redimensionnement standard ; le tuilage chevauchant a fait bondir le rappel véhicules sur 41 trames de \texttt{152} à \textbf{\texttt{197}} ($+29{,}6\,\%$).
+  \item \textbf{Modèle plaques — \texttt{last-weights-licence-plate-detection.pt} + sous-ROI pare-chocs :} poids YOLO spécialisés localement sur les plaques. \emph{Contribution :} si aucun candidat n'est trouvé sur le véhicule complet, un zoom est automatiquement relancé sur les $65\,\%$ inférieurs (zone pare-chocs), complété par une passe pleine trame sécurisant les scènes à $0$ véhicule (zéro \texttt{StreamError}).
+  \item \textbf{Suppression pré-OCR NMS (IoU $\ge 0{,}50$ + IoMin $\ge 0{,}70$) :} \emph{Pourquoi l'IoMin en plus de l'IoU :} l'IoU seul ne supprime pas une petite sous-boîte incluse dans une grande boîte (ex. morceau de plaque). L'$\mathrm{IoMin} = \frac{\text{Intersection}}{\min(\text{Aire}_A, \text{Aire}_B)}$ détecte instantanément ces imbrications et économise jusqu'à $44$ appels OCR inutiles sur 41 trames.
+\end{itemize}
+
+\subsection{Étape 4 : Rectification, Polarité Tunisienne \& Super-Résolution (\texttt{stage4\_rectifier.py})}
+C'est le maillon décisif pour combler l'écart avec Google Vision :
+\begin{itemize}
+  \item \textbf{Homographie perspective 4 points sécurisée (\texttt{rectify\_plate\_homography}):} extrait le quadrilatère externe ($\ge 52\,\%$ de l'aire pour ne jamais rogner un chiffre périphérique comme le \texttt{1} de \texttt{231}), puis applique \texttt{cv2.warpPerspective} (avec repli sur rotation affine \texttt{minAreaRect} entre $1{,}5^\circ$ et $22^\circ$). \emph{Pourquoi :} corrige la distorsion trapézoïdale des véhicules vus de $3/4$.
+  \item \textbf{Top-Hat morphologique \cite{gonzalez2018} \& Inversion automatique de polarité :} les plaques tunisiennes standard portent des \textbf{caractères blancs sur fond noir}, alors que les moteurs OCR généralistes sont massivement entraînés sur \textbf{texte noir sur fond blanc}. Notre détecteur mesure la médiane interne : si $< 118$ (fond sombre), il isole les glyphes par Top-Hat ($\text{TopHat}(I) = I - (I \circ k)$) puis inverse l'image (\texttt{bitwise\_not}) ; sinon (plaques claires libyennes/européennes/RS), il applique un \emph{Black-Hat}. \emph{Impact mesuré :} passage de \texttt{6926} (erroné) à \texttt{5926} ($0{,}982$) sur vignette réelle.
+  \item \textbf{Déconvolution de Wiener \cite{gonzalez2018} + Suréchantillonnage Lanczos4 :} sur vignettes $< 40$\,px, réhausse à $80$\,px puis filtre fréquentiel $W = \frac{H^*}{|H|^2 + 1/\mathrm{SNR}}$ (fusion $55\,\%$ / $45\,\%$) pour atténuer le flou de mouvement sans anneaux de Gibbs.
+  \item \textbf{Super-Résolution Multi-Trames (MFSR) via \texttt{findTransformECC} \cite{nascimento2025}:} en vidéo, recale au sous-pixel les $4$ meilleures vignettes nettes d'une même piste et les fusionne par moyenne pondérée par la netteté (Laplacien + Tenengrad).
+\end{itemize}
+
+\subsection{Étape 5 \& Suivi Vidéo : OCR Ensemble Arabe, ByteTrack \& MVCP (\texttt{stage5}, \texttt{pipeline\_runner})}
+\begin{itemize}
+  \item \textbf{Pourquoi l'ensemble \texttt{PP-OCRv5\_server\_rec} + \texttt{arabic\_PP-OCRv5\_mobile\_rec} + \texttt{arabic\_PP-OCRv3\_mobile\_rec} \cite{cui2025} :} nos tests comparatifs sur vignettes réelles ont démontré que \texttt{PP-OCRv5\_server\_rec} surpasse nettement \texttt{mobile\_rec} sur les chiffres dégradés (\texttt{463 600} vs \texttt{4.-63 8000}), tandis que \texttt{arabic\_PP-OCRv5} domine sur les caractères mixtes et \texttt{arabic\_PP-OCRv3} reste très performant sur les plaques noires tunisiennes (\ar{تنس}).
+  \item \textbf{Capture de l'interstice arabe \& garde gauche $\to$ droite :} quand \texttt{PP-OCRv5\_mobile\_det} sépare gauche et droite en ignorant le mot central \ar{تونس} peu contrasté, l'interstice exact est découpé et lu par l'ensemble arabe. De plus, si le décodeur arabe RTL inverse les deux groupes numériques (\texttt{89} \ar{تونس} \texttt{231}), l'ordre physique de l'image (\texttt{231} \ar{تونس} \texttt{989}) est rétabli.
+  \item \textbf{ByteTrack à 2 passes + Filtre de Kalman 8 états \cite{zhang2022,kalman1960} :} suit la position et la vitesse $[c_x,c_y,w,h,v_x,v_y,v_w,v_h]$, associe d'abord les plaques à confiance $\ge 0{,}25$ puis récupère les détections floues jusqu'à $0{,}15$.
+  \item \textbf{Planification OCR par score de netteté \& Vote MVCP \cite{nascimento2025} :} au lieu de lire aveuglément toutes les $5$ trames, l'OCR est déclenché dès qu'une vue plus nette ($+15\,\%$) apparaît. Enfin, le \textbf{Vote Majoritaire par Position de Caractère (MVCP)} aligne les lectures slot par slot pour corriger les erreurs isolées (ex. \texttt{231} \ar{تونس} \texttt{988} + \texttt{230} \ar{تونس} \texttt{989} $\to$ \texttt{231} \ar{تونس} \texttt{989}).
+  \item \textbf{Rendu arabe Pillow + BiDi et validateur étendu :} remplace \texttt{cv2.putText} (qui affichait \texttt{????}) par Pillow + \texttt{arabic\_reshaper} + \texttt{python-bidi} (façonnage isolé préservant l'ordre gauche $\to$ droite) et ajoute la \textbf{Série NT} (\texttt{4--6 chiffres + }\ar{ن ت}) au validateur.
+\end{itemize}
+
+\section{Résultats Expérimentaux Mesurés (100\,\% Vérifiés)}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+\textbf{Métrique / Jeu d'essai} & \textbf{Arch 2 (Base)} & \textbf{Arch 2 (SOTA)} & \textbf{Gain mesuré} \\
+\midrule
+Tests unitaires (\texttt{test\_arch2\_pipeline.py}) & 10 / 10 & \textbf{14 / 14} & $100\,\%$ ($1{,}83$\,s) \\
+41 trames : véhicules détectés & 152 & \textbf{197} & \textbf{$+29{,}6\,\%$} \\
+41 trames : plaques retenues (doublons suppr.) & 32 (26) & \textbf{37 (44)} & \textbf{$+15{,}6\,\%$} ($+69{,}2\,\%$ NMS) \\
+41 trames : \textbf{validations tunisiennes} & \textbf{2} & \textbf{7} & \textbf{$\times\,3{,}5$} \\
+Minute 1 (\texttt{0:00-1:00}, 1\,800 tr., 30 FPS) & 398 OCR / 78 pistes & \textbf{296 OCR (51 MFSR) / 80} & \textbf{$-79{,}7\,\%$ OCR} \\
+Minute 2 (\texttt{1:00-2:00}, 1\,800 tr., 30 FPS) & 4\,651 véh., 1\,330 plq. & 393 suppr., 301 OCR, 67 vides & \textbf{$-77{,}4\,\%$ OCR} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Lectures validées notables :} \texttt{231} \ar{تونس} \texttt{989}, \texttt{143} \ar{تونس} \texttt{2555}, \texttt{91} \ar{تونس} \texttt{5555}, \texttt{80} \ar{تونس} \texttt{2936}, \texttt{264716} \ar{ن ت}, \texttt{267015} \ar{ن ت}, \texttt{211173} \ar{ن ت}, ainsi que des plaques internationales (\texttt{FJ686VY}, \texttt{CT630HC}, \texttt{HH-NZ269}, \texttt{00044-12007}).
+
+\begin{thebibliography}{9}\small
+\bibitem{li2021} C. Li, C. Guo, C. C. Loy, \emph{Learning to Enhance Low-Light Image via Zero-Reference Deep Curve Estimation}, IEEE TPAMI, vol. 44, no. 8, pp. 4225--4238, 2021, \texttt{DOI: 10.1109/TPAMI.2021.3063604}.
+\bibitem{jobson1997} D. J. Jobson, Z. Rahman, G. A. Woodell, \emph{A Multiscale Retinex for Bridging the Gap Between Color Images and the Human Observation of Scenes}, IEEE Trans. Image Processing, vol. 6, no. 7, pp. 965--976, 1997.
+\bibitem{zuiderveld1994} K. Zuiderveld, \emph{Contrast Limited Adaptive Histogram Equalization}, Graphics Gems IV, Academic Press, pp. 474--485, 1994.
+\bibitem{gonzalez2018} R. C. Gonzalez et R. E. Woods, \emph{Digital Image Processing}, 4e éd., Pearson, 2018 (Morphologie Top-Hat/Black-Hat et Déconvolution de Wiener).
+\bibitem{yolo11} G. Jocher et J. Qiu, \emph{Ultralytics YOLO11}, 2024, \url{https://github.com/ultralytics/ultralytics}.
+\bibitem{akyon2022} F. C. Akyon, S. O. Altinuc, A. Temizel, \emph{Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection}, IEEE ICIP, pp. 966--970, 2022 (\texttt{arXiv:2202.06934}).
+\bibitem{zhang2022} Y. Zhang et al., \emph{ByteTrack: Multi-Object Tracking by Associating Every Detection Box}, ECCV, 2022 (\texttt{arXiv:2110.06864}).
+\bibitem{kalman1960} R. E. Kalman, \emph{A New Approach to Linear Filtering and Prediction Problems}, ASME J. Basic Eng., vol. 82, pp. 35--45, 1960.
+\bibitem{cui2025} C. Cui et al., \emph{PaddleOCR 3.0 Technical Report (PP-OCRv5)}, 2025 (\texttt{arXiv:2507.05595}).
+\bibitem{nascimento2025} V. Nascimento, R. Laroca, D. Menotti et al., \emph{Toward Advancing License Plate Super-Resolution in Real-World Scenarios (UFPR-SR-Plates)}, 2025 (\texttt{arXiv:2505.06393}).
+\end{thebibliography}
+
+\end{document}

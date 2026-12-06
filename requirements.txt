@@ -1,0 +1,15 @@
+torch>=2.5.0
+torchvision>=0.20.0
+ultralytics>=8.3.0
+opencv-python-headless>=4.10.0
+numpy>=1.26.0
+pandas>=2.2.0
+pillow>=10.4.0
+paddlepaddle>=3.0.0
+paddleocr>=3.0.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.6.0
+fastapi>=0.115.0
+uvicorn>=0.32.0
+python-multipart>=0.0.12
+pytest>=8.0.0
